@@ -231,6 +231,11 @@
     font-size: 10px; font-weight: 600; color: var(--gray);
     text-transform: uppercase; letter-spacing: .5px; white-space: nowrap;
   }
+  .kpi-card .kpi-prev {
+    font-size: 10px; font-weight: 600; color: var(--gray);
+    margin-top: 4px; opacity: .8;
+  }
+  .kpi-card .kpi-prev s { text-decoration: line-through; }
 
   /* ---------- Cost breakdown buckets ---------- */
   .cost-section { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; min-height: 0; }
@@ -487,6 +492,11 @@
   .dash-tabpane .top5-table th { font-size: 11px; padding: 8px 6px; }
   .dash-tabpane .top5-table tbody tr { height: 0; }
   .dash-tabpane .top5-table td { padding: 6px; }
+  .dash-img-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: var(--pg-pale); border-radius: 10px; padding: 12px;
+  }
+  .dash-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
 
   /* ---------- Tool detail (2-panel) ---------- */
   .tool-detail {
@@ -959,28 +969,32 @@
       <!-- KPI Cards -->
       <div class="kpi-row">
         <div class="kpi-card">
-          <div class="kpi-value">31,845</div>
+          <div class="kpi-value">~37K</div>
           <div class="kpi-label">OC Shipments</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">56.3%</div>
+          <div class="kpi-value">55%</div>
           <div class="kpi-label">Avg VFR</div>
+          <div class="kpi-prev">was <s>56.3%</s></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">86.6%</div>
+          <div class="kpi-value">77%</div>
           <div class="kpi-label">Avg WFR</div>
+          <div class="kpi-prev">was <s>86.6%</s></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">92.6%</div>
+          <div class="kpi-value">85%</div>
           <div class="kpi-label">Avg DFR</div>
+          <div class="kpi-prev">was <s>92.6%</s></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">$21.1M</div>
           <div class="kpi-label">Total Freight $</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value highlight">$2.43M</div>
+          <div class="kpi-value highlight">$4.33M</div>
           <div class="kpi-label">Total Opportunity</div>
+          <div class="kpi-prev">was <s>$2.43M</s></div>
         </div>
       </div>
 
@@ -988,14 +1002,14 @@
       <div class="dash-split">
         <!-- LEFT: Cost breakdown -->
         <div class="dash-col">
-          <div class="dash-col-title">Where Is the $2.43M Coming From?</div>
+          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
           <div class="cost-section">
             <div class="cost-bucket oc">
               <div class="cb-head">
                 <div class="cb-title">Order Creation</div>
-                <div class="cb-amount">$1.41M<span class="pct">58%</span></div>
+                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill oc" style="width:58%;"></div></div>
+              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
               <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
               <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
             </div>
@@ -1003,9 +1017,9 @@
             <div class="cost-bucket pd dim">
               <div class="cb-head">
                 <div class="cb-title">Pallet Design</div>
-                <div class="cb-amount">$622K<span class="pct">26%</span></div>
+                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill pd" style="width:26%;"></div></div>
+              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
               <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
               <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
             </div>
@@ -1013,72 +1027,20 @@
             <div class="cost-bucket cut dim">
               <div class="cb-head">
                 <div class="cb-title">Cut Opportunity</div>
-                <div class="cb-amount">$396K<span class="pct">16%</span></div>
+                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill cut" style="width:16%;"></div></div>
+              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
               <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
               <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT: Tabbed top-N drill-down -->
+        <!-- RIGHT: Reporting methodology change -->
         <div class="dash-col">
-          <div class="dash-tabs">
-            <button class="dash-tab active" data-tab="lanes">Top Lanes</button>
-            <button class="dash-tab" data-tab="fpcs">Top Materials</button>
-            <button class="dash-tab" data-tab="cats">Top Categories</button>
-          </div>
-
-          <div class="dash-tabpane active" data-pane="lanes">
-            <table class="top5-table">
-              <thead><tr><th>Lane</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>3697→5395</td><td class="num-cell">213</td><td class="num-cell">94.7</td><td class="opp-cell">$319K</td></tr>
-                <tr><td>5395→D484</td><td class="num-cell">380</td><td class="num-cell">78.6</td><td class="opp-cell">$196K</td></tr>
-                <tr><td>5395→7035</td><td class="num-cell">770</td><td class="num-cell">88.9</td><td class="opp-cell">$147K</td></tr>
-                <tr><td>6526→5395</td><td class="num-cell">125</td><td class="num-cell">64.5</td><td class="opp-cell">$103K</td></tr>
-                <tr><td>5395→B275</td><td class="num-cell">1,576</td><td class="num-cell">95.7</td><td class="opp-cell">$102K</td></tr>
-                <tr><td>5395→D941</td><td class="num-cell">1,474</td><td class="num-cell">95.8</td><td class="opp-cell">$91K</td></tr>
-                <tr><td>5395→B278</td><td class="num-cell">1,952</td><td class="num-cell">95.7</td><td class="opp-cell">$86K</td></tr>
-                <tr><td>1707→B275</td><td class="num-cell">778</td><td class="num-cell">94.9</td><td class="opp-cell">$78K</td></tr>
-                <tr><td>B341→5395</td><td class="num-cell">101</td><td class="num-cell">51.1</td><td class="opp-cell">$70K</td></tr>
-                <tr><td>6526→D180</td><td class="num-cell">165</td><td class="num-cell">59.5</td><td class="opp-cell">$65K</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="dash-tabpane" data-pane="fpcs">
-            <table class="top5-table">
-              <thead><tr><th>Material (FPC)</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>CMW PH Cmp Care 3x1L</td><td class="num-cell">1,795</td><td class="num-cell">91.2</td><td class="opp-cell">$143K</td></tr>
-                <tr><td>OB Glide BacDef 264M</td><td class="num-cell">540</td><td class="num-cell">81.8</td><td class="opp-cell">$113K</td></tr>
-                <tr><td>OB Glide Scope 75ct</td><td class="num-cell">1,118</td><td class="num-cell">92.8</td><td class="opp-cell">$95K</td></tr>
-                <tr><td>OB CrossAct 390ct</td><td class="num-cell">493</td><td class="num-cell">84.9</td><td class="opp-cell">$68K</td></tr>
-                <tr><td>CR 3DW Pro Wht 5x5.2oz</td><td class="num-cell">598</td><td class="num-cell">90.3</td><td class="opp-cell">$39K</td></tr>
-                <tr><td>OB Glide Deep Clean 75ct</td><td class="num-cell">611</td><td class="num-cell">92.9</td><td class="opp-cell">$33K</td></tr>
-                <tr><td>CWS 3DW Pro 30sa/150ct</td><td class="num-cell">566</td><td class="num-cell">86.1</td><td class="opp-cell">$32K</td></tr>
-                <tr><td>OB Glide All-In-One 144ct</td><td class="num-cell">921</td><td class="num-cell">77.3</td><td class="opp-cell">$32K</td></tr>
-                <tr><td>Crest Kids Sparkle 72ct</td><td class="num-cell">115</td><td class="num-cell">56.0</td><td class="opp-cell">$31K</td></tr>
-                <tr><td>CR 3DW Brill 72/0.85oz</td><td class="num-cell">199</td><td class="num-cell">67.6</td><td class="opp-cell">$29K</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="dash-tabpane" data-pane="cats">
-            <table class="top5-table">
-              <thead><tr><th>Category</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>Dentifrice</td><td class="num-cell">16,188</td><td class="num-cell">91.5</td><td class="opp-cell">$723K</td></tr>
-                <tr><td>Dental Floss</td><td class="num-cell">11,500</td><td class="num-cell">88.0</td><td class="opp-cell">$637K</td></tr>
-                <tr><td>Oral Rinse</td><td class="num-cell">10,362</td><td class="num-cell">94.7</td><td class="opp-cell">$495K</td></tr>
-                <tr><td>Power Oral Care</td><td class="num-cell">10,429</td><td class="num-cell">89.9</td><td class="opp-cell">$223K</td></tr>
-                <tr><td>Manual Oral Care</td><td class="num-cell">7,964</td><td class="num-cell">90.3</td><td class="opp-cell">$173K</td></tr>
-                <tr><td>Whitening / Sensitivity</td><td class="num-cell">5,974</td><td class="num-cell">81.7</td><td class="opp-cell">$150K</td></tr>
-                <tr><td>Denture Care</td><td class="num-cell">3,644</td><td class="num-cell">92.5</td><td class="opp-cell">$28K</td></tr>
-              </tbody>
-            </table>
+          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
+          <div class="dash-img-wrap">
+            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
           </div>
         </div>
       </div>
@@ -1096,99 +1058,50 @@
     </div>
     <div class="slide-body" style="display:flex; flex-direction:column;">
       <div class="kpi-row">
-        <div class="kpi-card"><div class="kpi-value">31,845</div><div class="kpi-label">OC Shipments</div></div>
-        <div class="kpi-card"><div class="kpi-value">56.3%</div><div class="kpi-label">Avg VFR</div></div>
-        <div class="kpi-card"><div class="kpi-value">86.6%</div><div class="kpi-label">Avg WFR</div></div>
-        <div class="kpi-card"><div class="kpi-value">92.6%</div><div class="kpi-label">Avg DFR</div></div>
+        <div class="kpi-card"><div class="kpi-value">~37K</div><div class="kpi-label">OC Shipments</div></div>
+        <div class="kpi-card"><div class="kpi-value">55%</div><div class="kpi-label">Avg VFR</div><div class="kpi-prev">was <s>56.3%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">77%</div><div class="kpi-label">Avg WFR</div><div class="kpi-prev">was <s>86.6%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Avg DFR</div><div class="kpi-prev">was <s>92.6%</s></div></div>
         <div class="kpi-card"><div class="kpi-value">$21.1M</div><div class="kpi-label">Total Freight $</div></div>
-        <div class="kpi-card"><div class="kpi-value highlight">$2.43M</div><div class="kpi-label">Total Opportunity</div></div>
+        <div class="kpi-card"><div class="kpi-value highlight">$4.33M</div><div class="kpi-label">Total Opportunity</div><div class="kpi-prev">was <s>$2.43M</s></div></div>
       </div>
       <div class="dash-split">
         <div class="dash-col">
-          <div class="dash-col-title">Where Is the $2.43M Coming From?</div>
+          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
           <div class="cost-section">
             <div class="cost-bucket oc dim">
               <div class="cb-head">
                 <div class="cb-title">Order Creation</div>
-                <div class="cb-amount">$1.41M<span class="pct">58%</span></div>
+                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill oc" style="width:58%;"></div></div>
+              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
               <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
               <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
             </div>
             <div class="cost-bucket pd step" data-goto="7">
               <div class="cb-head">
                 <div class="cb-title">Pallet Design<span class="cb-arrow">&#9656;</span></div>
-                <div class="cb-amount">$622K<span class="pct">26%</span></div>
+                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill pd" style="width:26%;"></div></div>
+              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
               <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
               <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
             </div>
             <div class="cost-bucket cut dim">
               <div class="cb-head">
                 <div class="cb-title">Cut Opportunity</div>
-                <div class="cb-amount">$396K<span class="pct">16%</span></div>
+                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill cut" style="width:16%;"></div></div>
+              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
               <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
               <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
             </div>
           </div>
         </div>
         <div class="dash-col">
-          <div class="dash-tabs">
-            <button class="dash-tab active" data-tab="lanes">Top Lanes</button>
-            <button class="dash-tab" data-tab="fpcs">Top Materials</button>
-            <button class="dash-tab" data-tab="cats">Top Categories</button>
-          </div>
-          <div class="dash-tabpane active" data-pane="lanes">
-            <table class="top5-table">
-              <thead><tr><th>Lane</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>3697→5395</td><td class="num-cell">213</td><td class="num-cell">94.7</td><td class="opp-cell">$319K</td></tr>
-                <tr><td>5395→D484</td><td class="num-cell">380</td><td class="num-cell">78.6</td><td class="opp-cell">$196K</td></tr>
-                <tr><td>5395→7035</td><td class="num-cell">770</td><td class="num-cell">88.9</td><td class="opp-cell">$147K</td></tr>
-                <tr><td>6526→5395</td><td class="num-cell">125</td><td class="num-cell">64.5</td><td class="opp-cell">$103K</td></tr>
-                <tr><td>5395→B275</td><td class="num-cell">1,576</td><td class="num-cell">95.7</td><td class="opp-cell">$102K</td></tr>
-                <tr><td>5395→D941</td><td class="num-cell">1,474</td><td class="num-cell">95.8</td><td class="opp-cell">$91K</td></tr>
-                <tr><td>5395→B278</td><td class="num-cell">1,952</td><td class="num-cell">95.7</td><td class="opp-cell">$86K</td></tr>
-                <tr><td>1707→B275</td><td class="num-cell">778</td><td class="num-cell">94.9</td><td class="opp-cell">$78K</td></tr>
-                <tr><td>B341→5395</td><td class="num-cell">101</td><td class="num-cell">51.1</td><td class="opp-cell">$70K</td></tr>
-                <tr><td>6526→D180</td><td class="num-cell">165</td><td class="num-cell">59.5</td><td class="opp-cell">$65K</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="dash-tabpane" data-pane="fpcs">
-            <table class="top5-table">
-              <thead><tr><th>Material (FPC)</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>CMW PH Cmp Care 3x1L</td><td class="num-cell">1,795</td><td class="num-cell">91.2</td><td class="opp-cell">$143K</td></tr>
-                <tr><td>OB Glide BacDef 264M</td><td class="num-cell">540</td><td class="num-cell">81.8</td><td class="opp-cell">$113K</td></tr>
-                <tr><td>OB Glide Scope 75ct</td><td class="num-cell">1,118</td><td class="num-cell">92.8</td><td class="opp-cell">$95K</td></tr>
-                <tr><td>OB CrossAct 390ct</td><td class="num-cell">493</td><td class="num-cell">84.9</td><td class="opp-cell">$68K</td></tr>
-                <tr><td>CR 3DW Pro Wht 5x5.2oz</td><td class="num-cell">598</td><td class="num-cell">90.3</td><td class="opp-cell">$39K</td></tr>
-                <tr><td>OB Glide Deep Clean 75ct</td><td class="num-cell">611</td><td class="num-cell">92.9</td><td class="opp-cell">$33K</td></tr>
-                <tr><td>CWS 3DW Pro 30sa/150ct</td><td class="num-cell">566</td><td class="num-cell">86.1</td><td class="opp-cell">$32K</td></tr>
-                <tr><td>OB Glide All-In-One 144ct</td><td class="num-cell">921</td><td class="num-cell">77.3</td><td class="opp-cell">$32K</td></tr>
-                <tr><td>Crest Kids Sparkle 72ct</td><td class="num-cell">115</td><td class="num-cell">56.0</td><td class="opp-cell">$31K</td></tr>
-                <tr><td>CR 3DW Brill 72/0.85oz</td><td class="num-cell">199</td><td class="num-cell">67.6</td><td class="opp-cell">$29K</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="dash-tabpane" data-pane="cats">
-            <table class="top5-table">
-              <thead><tr><th>Category</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>Dentifrice</td><td class="num-cell">16,188</td><td class="num-cell">91.5</td><td class="opp-cell">$723K</td></tr>
-                <tr><td>Dental Floss</td><td class="num-cell">11,500</td><td class="num-cell">88.0</td><td class="opp-cell">$637K</td></tr>
-                <tr><td>Oral Rinse</td><td class="num-cell">10,362</td><td class="num-cell">94.7</td><td class="opp-cell">$495K</td></tr>
-                <tr><td>Power Oral Care</td><td class="num-cell">10,429</td><td class="num-cell">89.9</td><td class="opp-cell">$223K</td></tr>
-                <tr><td>Manual Oral Care</td><td class="num-cell">7,964</td><td class="num-cell">90.3</td><td class="opp-cell">$173K</td></tr>
-                <tr><td>Whitening / Sensitivity</td><td class="num-cell">5,974</td><td class="num-cell">81.7</td><td class="opp-cell">$150K</td></tr>
-                <tr><td>Denture Care</td><td class="num-cell">3,644</td><td class="num-cell">92.5</td><td class="opp-cell">$28K</td></tr>
-              </tbody>
-            </table>
+          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
+          <div class="dash-img-wrap">
+            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
           </div>
         </div>
       </div>
@@ -1269,99 +1182,50 @@
     </div>
     <div class="slide-body" style="display:flex; flex-direction:column;">
       <div class="kpi-row">
-        <div class="kpi-card"><div class="kpi-value">31,845</div><div class="kpi-label">OC Shipments</div></div>
-        <div class="kpi-card"><div class="kpi-value">56.3%</div><div class="kpi-label">Avg VFR</div></div>
-        <div class="kpi-card"><div class="kpi-value">86.6%</div><div class="kpi-label">Avg WFR</div></div>
-        <div class="kpi-card"><div class="kpi-value">92.6%</div><div class="kpi-label">Avg DFR</div></div>
+        <div class="kpi-card"><div class="kpi-value">~37K</div><div class="kpi-label">OC Shipments</div></div>
+        <div class="kpi-card"><div class="kpi-value">55%</div><div class="kpi-label">Avg VFR</div><div class="kpi-prev">was <s>56.3%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">77%</div><div class="kpi-label">Avg WFR</div><div class="kpi-prev">was <s>86.6%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Avg DFR</div><div class="kpi-prev">was <s>92.6%</s></div></div>
         <div class="kpi-card"><div class="kpi-value">$21.1M</div><div class="kpi-label">Total Freight $</div></div>
-        <div class="kpi-card"><div class="kpi-value highlight">$2.43M</div><div class="kpi-label">Total Opportunity</div></div>
+        <div class="kpi-card"><div class="kpi-value highlight">$4.33M</div><div class="kpi-label">Total Opportunity</div><div class="kpi-prev">was <s>$2.43M</s></div></div>
       </div>
       <div class="dash-split">
         <div class="dash-col">
-          <div class="dash-col-title">Where Is the $2.43M Coming From?</div>
+          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
           <div class="cost-section">
             <div class="cost-bucket oc dim">
               <div class="cb-head">
                 <div class="cb-title">Order Creation</div>
-                <div class="cb-amount">$1.41M<span class="pct">58%</span></div>
+                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill oc" style="width:58%;"></div></div>
+              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
               <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
               <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
             </div>
             <div class="cost-bucket pd dim">
               <div class="cb-head">
                 <div class="cb-title">Pallet Design</div>
-                <div class="cb-amount">$622K<span class="pct">26%</span></div>
+                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill pd" style="width:26%;"></div></div>
+              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
               <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
               <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
             </div>
             <div class="cost-bucket cut step" data-goto="9">
               <div class="cb-head">
                 <div class="cb-title">Cut Opportunity<span class="cb-arrow">&#9656;</span></div>
-                <div class="cb-amount">$396K<span class="pct">16%</span></div>
+                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
               </div>
-              <div class="cb-track"><div class="cb-fill cut" style="width:16%;"></div></div>
+              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
               <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
               <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
             </div>
           </div>
         </div>
         <div class="dash-col">
-          <div class="dash-tabs">
-            <button class="dash-tab active" data-tab="lanes">Top Lanes</button>
-            <button class="dash-tab" data-tab="fpcs">Top Materials</button>
-            <button class="dash-tab" data-tab="cats">Top Categories</button>
-          </div>
-          <div class="dash-tabpane active" data-pane="lanes">
-            <table class="top5-table">
-              <thead><tr><th>Lane</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>3697→5395</td><td class="num-cell">213</td><td class="num-cell">94.7</td><td class="opp-cell">$319K</td></tr>
-                <tr><td>5395→D484</td><td class="num-cell">380</td><td class="num-cell">78.6</td><td class="opp-cell">$196K</td></tr>
-                <tr><td>5395→7035</td><td class="num-cell">770</td><td class="num-cell">88.9</td><td class="opp-cell">$147K</td></tr>
-                <tr><td>6526→5395</td><td class="num-cell">125</td><td class="num-cell">64.5</td><td class="opp-cell">$103K</td></tr>
-                <tr><td>5395→B275</td><td class="num-cell">1,576</td><td class="num-cell">95.7</td><td class="opp-cell">$102K</td></tr>
-                <tr><td>5395→D941</td><td class="num-cell">1,474</td><td class="num-cell">95.8</td><td class="opp-cell">$91K</td></tr>
-                <tr><td>5395→B278</td><td class="num-cell">1,952</td><td class="num-cell">95.7</td><td class="opp-cell">$86K</td></tr>
-                <tr><td>1707→B275</td><td class="num-cell">778</td><td class="num-cell">94.9</td><td class="opp-cell">$78K</td></tr>
-                <tr><td>B341→5395</td><td class="num-cell">101</td><td class="num-cell">51.1</td><td class="opp-cell">$70K</td></tr>
-                <tr><td>6526→D180</td><td class="num-cell">165</td><td class="num-cell">59.5</td><td class="opp-cell">$65K</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="dash-tabpane" data-pane="fpcs">
-            <table class="top5-table">
-              <thead><tr><th>Material (FPC)</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>CMW PH Cmp Care 3x1L</td><td class="num-cell">1,795</td><td class="num-cell">91.2</td><td class="opp-cell">$143K</td></tr>
-                <tr><td>OB Glide BacDef 264M</td><td class="num-cell">540</td><td class="num-cell">81.8</td><td class="opp-cell">$113K</td></tr>
-                <tr><td>OB Glide Scope 75ct</td><td class="num-cell">1,118</td><td class="num-cell">92.8</td><td class="opp-cell">$95K</td></tr>
-                <tr><td>OB CrossAct 390ct</td><td class="num-cell">493</td><td class="num-cell">84.9</td><td class="opp-cell">$68K</td></tr>
-                <tr><td>CR 3DW Pro Wht 5x5.2oz</td><td class="num-cell">598</td><td class="num-cell">90.3</td><td class="opp-cell">$39K</td></tr>
-                <tr><td>OB Glide Deep Clean 75ct</td><td class="num-cell">611</td><td class="num-cell">92.9</td><td class="opp-cell">$33K</td></tr>
-                <tr><td>CWS 3DW Pro 30sa/150ct</td><td class="num-cell">566</td><td class="num-cell">86.1</td><td class="opp-cell">$32K</td></tr>
-                <tr><td>OB Glide All-In-One 144ct</td><td class="num-cell">921</td><td class="num-cell">77.3</td><td class="opp-cell">$32K</td></tr>
-                <tr><td>Crest Kids Sparkle 72ct</td><td class="num-cell">115</td><td class="num-cell">56.0</td><td class="opp-cell">$31K</td></tr>
-                <tr><td>CR 3DW Brill 72/0.85oz</td><td class="num-cell">199</td><td class="num-cell">67.6</td><td class="opp-cell">$29K</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="dash-tabpane" data-pane="cats">
-            <table class="top5-table">
-              <thead><tr><th>Category</th><th class="num-cell">Ships</th><th class="num-cell">DFR%</th><th class="opp-cell">Opp $</th></tr></thead>
-              <tbody>
-                <tr><td>Dentifrice</td><td class="num-cell">16,188</td><td class="num-cell">91.5</td><td class="opp-cell">$723K</td></tr>
-                <tr><td>Dental Floss</td><td class="num-cell">11,500</td><td class="num-cell">88.0</td><td class="opp-cell">$637K</td></tr>
-                <tr><td>Oral Rinse</td><td class="num-cell">10,362</td><td class="num-cell">94.7</td><td class="opp-cell">$495K</td></tr>
-                <tr><td>Power Oral Care</td><td class="num-cell">10,429</td><td class="num-cell">89.9</td><td class="opp-cell">$223K</td></tr>
-                <tr><td>Manual Oral Care</td><td class="num-cell">7,964</td><td class="num-cell">90.3</td><td class="opp-cell">$173K</td></tr>
-                <tr><td>Whitening / Sensitivity</td><td class="num-cell">5,974</td><td class="num-cell">81.7</td><td class="opp-cell">$150K</td></tr>
-                <tr><td>Denture Care</td><td class="num-cell">3,644</td><td class="num-cell">92.5</td><td class="opp-cell">$28K</td></tr>
-              </tbody>
-            </table>
+          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
+          <div class="dash-img-wrap">
+            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
           </div>
         </div>
       </div>
