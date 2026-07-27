@@ -727,6 +727,17 @@
   .oa-stage .st { font-size:12px; font-weight:800; color:var(--pg-navy); }
   .oa-stage .sd { font-size:10.5px; color:var(--gray); margin-top:3px; line-height:1.3; }
   .oa-arrow { flex:none; align-self:center; color:var(--oc-teal); font-size:16px; font-weight:800; }
+  .tp-sub { font-size:10.5px; color:var(--gray); margin:-2px 0 7px; line-height:1.3; }
+  .oa-shot { flex:1; min-height:0; margin-top:8px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); display:flex; align-items:flex-start; justify-content:center; }
+  .oa-shot img { width:100%; height:100%; object-fit:contain; object-position:top; }
+  .op-grid { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:12px; min-height:0; margin:6px 0; }
+  .op-card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-height:0; overflow:hidden; }
+  .op-card .op-head { display:flex; gap:10px; align-items:flex-start; }
+  .op-card .op-ic { font-size:18px; line-height:1; }
+  .op-card h4 { margin:0 0 2px; font-size:13.5px; color:var(--pg-navy); }
+  .op-card .op-head p { margin:0; font-size:10.5px; color:var(--gray); line-height:1.35; }
+  .op-card .op-pic { flex:1; min-height:0; margin-top:8px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--pg-pale); }
+  .op-card .op-pic img { width:100%; height:100%; object-fit:cover; object-position:top left; }
 </style>
 </head>
 <body>
@@ -740,7 +751,7 @@
     <div class="title-logos">
       <img class="tl-oc" src="assets/oralcare.webp" alt="Oral Care">
     </div>
-    <h1>T&amp;W HPN &mdash; 1st Review</h1>
+    <h1>T&amp;W HPN Review</h1>
   </section>
 
   <!-- ═══════════════ SLIDE 4 — TOOL 1: COST MAP (OCNAMap) ═══════════════ -->
@@ -840,7 +851,7 @@
           <!-- box 1: tool screenshot -->
           <div class="loop-shot">
             <div class="ls-head"><span class="ts-pill">The tool</span><span class="ttl">The Loop — interactive backhaul finder</span></div>
-            <div class="ls-pic"><span class="ls-ph">📷 Tool screenshot goes here</span></div>
+            <div class="ls-pic"><img src="assets/loop-tool.jpg" alt="The Loop tool"></div>
           </div>
           <!-- box 2: constraints / logic -->
           <div class="loop-rules">
@@ -896,13 +907,39 @@
             <div class="wn">4,363 measurable loads · 16.4% re-tendered.</div>
           </div>
         </div>
-        <div class="track-grid">
+        <div class="track-grid" style="grid-template-columns:1fr 1fr;">
           <div class="tpanel">
-            <h4>What it measures</h4>
-            <div class="vrow"><span class="vn">1</span><span class="vd"><b>SOT 1st</b> — shipped on the date first promised.</span></div>
-            <div class="vrow"><span class="vn">2</span><span class="vd"><b>SOT Final</b> — shipped vs. the latest promise.</span></div>
-            <div class="vrow"><span class="vn">3</span><span class="vd"><b>IOT</b> — inventory / arrival on time at destination.</span></div>
-            <div class="vrow"><span class="vn">4</span><span class="vd"><b>RAG scorecards</b> — by carrier &amp; lane, plus a dropped-loads table.</span></div>
+            <h4>Delay in GI — origin gate dwell</h4>
+            <div class="tp-sub">Avg time a load sits at the dock after the truck arrives for shipping · % released within 24h</div>
+            <table class="htab">
+              <thead><tr><th>Location</th><th class="rr">Dwell h</th><th class="rr">&lt;24h</th><th class="rr">Loads</th></tr></thead>
+              <tbody>
+                <tr><td>D180 · Browns Summit</td><td class="r bad">72.2</td><td class="r bad">13.6%</td><td class="r">933</td></tr>
+                <tr><td>1707 · Greensboro</td><td class="r bad">63.7</td><td class="r bad">23.0%</td><td class="r">915</td></tr>
+                <tr><td>E620 · Kenco Buckeye</td><td class="r warn">59.7</td><td class="r warn">49.4%</td><td class="r">162</td></tr>
+                <tr><td>5395 · Iowa City</td><td class="r warn">33.3</td><td class="r bad">36.7%</td><td class="r">186</td></tr>
+                <tr><td>12585 · Edwardsville</td><td class="r">17.5</td><td class="r">100%</td><td class="r">16</td></tr>
+                <tr><td>429 · Impact NC</td><td class="r">15.8</td><td class="r">91.2%</td><td class="r">34</td></tr>
+                <tr><td>B278 · NEMC NE Mix</td><td class="r">6.8</td><td class="r">86.7%</td><td class="r">45</td></tr>
+                <tr><td>D941 · SE Fulfilment</td><td class="r">3.6</td><td class="r">96.9%</td><td class="r">64</td></tr>
+                <tr><td>B341 · DLMC Dallas</td><td class="r">1.9</td><td class="r">98.2%</td><td class="r">565</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tpanel">
+            <h4>Delay in GR — destination receiving</h4>
+            <div class="tp-sub">Avg time a load waits at the dock after the truck arrives for receiving · % received within 24h</div>
+            <table class="htab">
+              <thead><tr><th>Location</th><th class="rr">Delay d</th><th class="rr">&lt;24h</th><th class="rr">Loads</th></tr></thead>
+              <tbody>
+                <tr><td>P1530 · Aero</td><td class="r bad">3.5</td><td class="r bad">0%</td><td class="r">2</td></tr>
+                <tr><td>PD180 · Browns Summit</td><td class="r bad">2.8</td><td class="r bad">26.5%</td><td class="r">102</td></tr>
+                <tr><td>P5395 · PG Hair Care</td><td class="r warn">2.4</td><td class="r bad">35.9%</td><td class="r">117</td></tr>
+                <tr><td>P7035 · Brantford</td><td class="r warn">2.2</td><td class="r warn">45.1%</td><td class="r">348</td></tr>
+                <tr><td>PC411 · Browns Summit</td><td class="r warn">1.9</td><td class="r warn">52.9%</td><td class="r">17</td></tr>
+                <tr><td>PD914 · Flexe Calgary</td><td class="r warn">1.8</td><td class="r warn">49.0%</td><td class="r">51</td></tr>
+              </tbody>
+            </table>
           </div>
           <div class="tpanel">
             <h4>Carrier scores</h4>
@@ -932,10 +969,6 @@
             </table>
           </div>
         </div>
-        <div class="track-status">
-          <span class="ts-pill">Under validation</span>
-          <p>Goes <b>operational in ~2 weeks</b> — NATO auto-notified of <b>shipment delays</b> &amp; <b>late warehouse arrivals</b>, with <b>monthly carrier-per-lane reporting</b>.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -953,47 +986,24 @@
       <div class="track">
         <div class="track-bridge">
           <div class="ic">🔎</div>
-          <p>Drill into <b>any single load</b> to see exactly <b>where it slipped</b> — a step-by-step timeline from first commit to goods receipt, with the gap at each hop.</p>
+          <p><b>Milestone tracking per order</b> — every load laid out on a single date timeline, <b>order by order</b>, from first pickup through goods receipt, so you can see exactly <b>where it slipped</b>.</p>
         </div>
         <div class="oa-flow">
-          <div class="oa-stage"><div class="st">1st Commit</div><div class="sd">first promised ship date</div></div>
+          <div class="oa-stage"><div class="st">First PU</div><div class="sd">first pickup date</div></div>
           <div class="oa-arrow">&rarr;</div>
-          <div class="oa-stage"><div class="st">Final Commit</div><div class="sd">latest re-promised date</div></div>
+          <div class="oa-stage"><div class="st">Final PU</div><div class="sd">final pickup date</div></div>
           <div class="oa-arrow">&rarr;</div>
-          <div class="oa-stage hl"><div class="st">Shipped</div><div class="sd">actual pick-up / tender</div></div>
+          <div class="oa-stage hl"><div class="st">PUGI · GI</div><div class="sd">pickup gate-in / goods issue</div></div>
+          <div class="oa-arrow">&rarr;</div>
+          <div class="oa-stage"><div class="st">PUGO</div><div class="sd">pickup gate-out</div></div>
           <div class="oa-arrow">&rarr;</div>
           <div class="oa-stage"><div class="st">RDD</div><div class="sd">requested delivery date</div></div>
           <div class="oa-arrow">&rarr;</div>
-          <div class="oa-stage"><div class="st">Arrival</div><div class="sd">truck at destination DC</div></div>
+          <div class="oa-stage"><div class="st">Arrival</div><div class="sd">truck at destination</div></div>
           <div class="oa-arrow">&rarr;</div>
-          <div class="oa-stage hl"><div class="st">Goods Receipt</div><div class="sd">booked into inventory</div></div>
+          <div class="oa-stage hl"><div class="st">GR</div><div class="sd">goods receipt</div></div>
         </div>
-        <div class="track-grid" style="grid-template-columns:1fr 1fr;">
-          <div class="tpanel">
-            <h4>What you can see per load</h4>
-            <div class="vrow"><span class="vn">●</span><span class="vd">The <b>exact hop</b> where the delay was introduced.</span></div>
-            <div class="vrow"><span class="vn">●</span><span class="vd">How many times the load was <b>re-committed / re-tendered</b>.</span></div>
-            <div class="vrow"><span class="vn">●</span><span class="vd">Carrier, lane, and <b>days late</b> vs. 1st &amp; final promise.</span></div>
-            <div class="vrow"><span class="vn">●</span><span class="vd">Whether the slip became a <b>warehouse-arrival / GR delay</b>.</span></div>
-          </div>
-          <div class="tpanel">
-            <h4>Example — load slipped 3 days</h4>
-            <table class="htab">
-              <thead><tr><th>Milestone</th><th class="rr">Date</th><th class="rr">Gap</th></tr></thead>
-              <tbody>
-                <tr><td>1st Commit</td><td class="r">02 Jun</td><td class="r">—</td></tr>
-                <tr><td>Final Commit</td><td class="r">04 Jun</td><td class="r warn">+2d</td></tr>
-                <tr><td>Shipped</td><td class="r">05 Jun</td><td class="r bad">+1d</td></tr>
-                <tr><td>Arrival</td><td class="r">08 Jun</td><td class="r">on time</td></tr>
-                <tr><td>Goods Receipt</td><td class="r">09 Jun</td><td class="r warn">+1d</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="track-status">
-          <span class="ts-pill">Root-cause</span>
-          <p>Turns a vague “late load” into a <b>precise, hop-level story</b> — so the fix goes to the right carrier, lane, or warehouse step.</p>
-        </div>
+        <div class="oa-shot"><img src="assets/order-analysis.jpg" alt="Order Analysis — per-load date timeline"></div>
       </div>
     </div>
   </section>
@@ -1011,37 +1021,29 @@
       <div class="track">
         <div class="track-bridge">
           <div class="ic">⏱️</div>
-          <p>A <b>daily live worklist</b> of orders that need action <b>today</b> — committed but not yet shipped, and arrived but not yet goods-received — so NATO can chase them <b>before they become cuts</b>.</p>
+          <p>The <b>day-to-day action view</b> — the page where NATO works live orders. Split into <b>four risk worklists</b> so the team knows exactly what to chase <b>today</b>, before it turns into a cut.</p>
         </div>
-        <div class="track-grid" style="grid-template-columns:1fr 1fr;">
-          <div class="tpanel">
-            <h4>🚚 Committed · not shipped</h4>
-            <table class="htab">
-              <thead><tr><th>Load</th><th>Lane</th><th class="rr">Days late</th></tr></thead>
-              <tbody>
-                <tr><td>#48213</td><td>5395→B275</td><td class="r bad">3</td></tr>
-                <tr><td>#48155</td><td>6526→5395</td><td class="r warn">2</td></tr>
-                <tr><td>#48090</td><td>5395→D941</td><td class="r warn">1</td></tr>
-                <tr><td>#48061</td><td>1707→B275</td><td class="r">today</td></tr>
-              </tbody>
-            </table>
+        <div class="op-grid">
+          <div class="op-card">
+            <div class="op-head"><span class="op-ic">📦</span><div><h4>1 · Availability risk</h4><p>Orders at risk of missing RDD — <b>no stock available on ground</b>.</p></div></div>
+            <div class="op-pic"><img src="assets/availability-risk.jpg" alt="Availability risk worklist"></div>
           </div>
-          <div class="tpanel">
-            <h4>📥 Arrived · not goods-received</h4>
-            <table class="htab">
-              <thead><tr><th>Load</th><th>DC</th><th class="rr">Hrs waiting</th></tr></thead>
-              <tbody>
-                <tr><td>#47788</td><td>B278</td><td class="r bad">54</td></tr>
-                <tr><td>#47802</td><td>D484</td><td class="r warn">31</td></tr>
-                <tr><td>#47845</td><td>7035</td><td class="r warn">22</td></tr>
-                <tr><td>#47861</td><td>5395</td><td class="r">8</td></tr>
-              </tbody>
-            </table>
+          <div class="op-card">
+            <div class="op-head"><span class="op-ic">🚚</span><div><h4>2 · Transportation risk</h4><p>Orders at risk of missing RDD — <b>delay in transportation</b>.</p></div></div>
+            <div class="op-pic"><img src="assets/transportation-risk.jpg" alt="Transportation risk worklist"></div>
+          </div>
+          <div class="op-card">
+            <div class="op-head"><span class="op-ic">🏭</span><div><h4>3 · Pending GI</h4><p>Loads <b>delayed at goods issue</b> — sitting at the origin dock.</p></div></div>
+            <div class="op-pic"><img src="assets/pending-gi.jpg" alt="Pending GI worklist"></div>
+          </div>
+          <div class="op-card">
+            <div class="op-head"><span class="op-ic">📥</span><div><h4>4 · Pending GR</h4><p>Loads <b>delayed at goods receipt</b> — arrived, not yet booked.</p></div></div>
+            <div class="op-pic"><img src="assets/pending-gr.jpg" alt="Pending GR worklist"></div>
           </div>
         </div>
         <div class="track-status">
-          <span class="ts-pill">Goes operational ~2 weeks</span>
-          <p>NATO auto-notified of <b>shipment delays</b> &amp; <b>late warehouse arrivals</b>, with <b>monthly carrier-per-lane performance reporting</b> on Oral Care shipments.</p>
+          <span class="ts-pill teal">Operationalization</span>
+          <p><b>Daily emails to the NATO team</b> reporting the orders at risk across all four buckets — each owner replies with an <b>update / root cause</b>, closing the loop day by day.</p>
         </div>
       </div>
     </div>
