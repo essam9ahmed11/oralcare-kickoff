@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T&amp;W HPN — 1st Review</title>
+<style>
+  :root {
+    --pg-blue: #003DA5;
+    --pg-navy: #001A4D;
+    --pg-light: #6BA4E8;
+    --pg-pale: #EAF2FB;
+    --oc-teal: #0097A9;
+    --oc-teal-light: #e0f5f7;
+    --accent: #0a8a3c;
+    --amber: #f5a623;
+    --red: #c8102e;
+    --gray: #6b7280;
+    --line: #e2e8f0;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--pg-navy);
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  /* ---------- Slide deck shell ---------- */
+  .stage {
+    position: fixed; inset: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--pg-navy);
+  }
+  .deck {
+    width: 1280px; height: 720px; position: relative;
+    transform-origin: center center;
+    box-shadow: 0 18px 60px rgba(0,0,0,.45); border-radius: 4px; overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    background: var(--bg);
+    padding: 40px 52px 48px;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .slide.active { display: flex; opacity: 1; }
+
+  /* ---------- Slide chrome ---------- */
+  .slide-head {
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 3px solid var(--pg-blue);
+    padding-bottom: 12px; margin-bottom: 22px;
+  }
+  .badge {
+    background: var(--pg-blue); color: #fff;
+    font-weight: 700; font-size: 13px;
+    padding: 5px 12px; border-radius: 20px;
+    letter-spacing: .4px; white-space: nowrap;
+  }
+  .badge.teal { background: var(--oc-teal); }
+  .slide-head h2 { font-size: 24px; color: var(--pg-navy); font-weight: 700; }
+  .slide-head .kicker { font-size: 12px; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+  .slide-body { flex: 1; overflow: auto; }
+
+  /* ---------- Title slide ---------- */
+  .title-slide {
+    background: radial-gradient(circle at 25% 20%, #00337e 0%, var(--pg-navy) 60%);
+    color: #fff; justify-content: center; align-items: center; text-align: center;
+    padding: 0 96px; position: relative; overflow: hidden;
+  }
+  .title-slide::before {
+    content: ''; position: absolute; right: -60px; top: -60px;
+    width: 460px; height: 460px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,151,169,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .title-slide::after {
+    content: ''; position: absolute; right: 60px; bottom: 60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,61,165,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .title-slide .brand-bar {
+    display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 0;
+  }
+  .title-slide .logo {
+    font-size: 22px; font-weight: 800; letter-spacing: 2px;
+    border: 2px solid var(--pg-light); color: var(--pg-light);
+    padding: 8px 18px; border-radius: 8px; display: inline-block;
+  }
+  .title-slide .brand-divider {
+    width: 2px; height: 36px; background: rgba(255,255,255,.25);
+  }
+  .title-slide .brand-unit {
+    font-size: 16px; font-weight: 600; color: var(--oc-teal); letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .title-slide h1 { font-size: 54px; line-height: 1.08; font-weight: 800; max-width: 16ch; margin: 40px auto 0; }
+  .title-slide .sub { font-size: 22px; color: var(--pg-light); margin-top: 22px; font-weight: 500; }
+  .title-slide .who { margin-top: 56px; font-size: 16px; color: #c9d8f2; }
+  .title-slide h1:empty, .title-slide .sub:empty, .title-slide .who:empty { margin: 0; min-height: 0; }
+  .title-logos { display: flex; align-items: center; justify-content: center; gap: 56px; }
+  .title-logos img { display: block; object-fit: contain; }
+  .title-logos .tl-oc { height: 300px; }
+  .title-slide .who b { color: #fff; }
+
+  /* ---------- Agenda ---------- */
+  .agenda-center { display: flex; align-items: center; justify-content: center; height: 100%; }
+  .agenda-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 1000px; width: 100%; }
+  .agenda-item {
+    background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--oc-teal);
+    border-radius: 10px; padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .agenda-item .num {
+    font-size: 24px; font-weight: 800; color: var(--pg-light);
+    min-width: 40px;
+  }
+  .agenda-item h3 { font-size: 18px; color: var(--pg-navy); margin-bottom: 4px; }
+  .agenda-item p { font-size: 13px; color: var(--gray); }
+
+  /* ---------- Placeholder ---------- */
+  .placeholder {
+    border: 2px dashed var(--pg-light); border-radius: 12px;
+    background: #fff; color: var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-style: italic; text-align: center; padding: 24px;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 100%; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; height: 100%; }
+
+  /* ---------- About Me ---------- */
+  .about { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 26px; height: 100%; }
+  .about-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05); padding: 22px 24px;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .about-id { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .about-photo {
+    width: 92px; height: 92px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--oc-teal); box-shadow: 0 3px 10px rgba(0,0,0,.12); flex-shrink: 0;
+  }
+  .about-id h3 { font-size: 22px; color: var(--pg-navy); margin-bottom: 4px; font-weight: 800; }
+  .about-id .role { font-size: 13px; color: var(--oc-teal); font-weight: 700; }
+  .about-block { margin-bottom: 16px; }
+  .about-block:last-child { margin-bottom: 0; }
+  .about-block .lbl {
+    font-size: 11px; font-weight: 800; color: var(--gray); text-transform: uppercase;
+    letter-spacing: .8px; margin-bottom: 8px; display: flex; align-items: center; gap: 7px;
+  }
+  .about-block .lbl::before {
+    content: ""; width: 14px; height: 2px; background: var(--oc-teal); border-radius: 2px;
+  }
+  .edu-line { font-size: 14px; color: var(--text); font-weight: 600; }
+  .edu-line span { display: block; font-size: 12px; color: var(--gray); font-weight: 400; margin-top: 2px; }
+  .timeline { display: flex; flex-direction: column; gap: 9px; }
+  .tl-item {
+    display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--text);
+  }
+  .tl-item::before {
+    content: ""; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--pg-blue); box-shadow: 0 0 0 3px var(--pg-pale);
+  }
+  .tl-item.cur::before { background: var(--oc-teal); box-shadow: 0 0 0 3px var(--oc-teal-light); }
+  .tl-item .tl-role { font-weight: 700; color: var(--pg-navy); }
+  .tl-item .tl-dur { font-size: 11px; color: var(--gray); font-weight: 600; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px; font-weight: 600; color: var(--pg-navy);
+    background: var(--pg-pale); border: 1px solid #d6e4f7; border-radius: 20px; padding: 6px 12px;
+  }
+  .chip.teal { background: var(--oc-teal-light); border-color: #bfe9ee; color: #066b78; }
+
+  /* Project 29 panel */
+  .proj-card {
+    background: linear-gradient(160deg, var(--pg-navy), var(--pg-blue));
+    color: #fff; border: none;
+  }
+  .proj-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; text-align: center; }
+  .proj-head .pj-title { font-size: 19px; font-weight: 800; }
+  .proj-head .pj-title span { display: block; font-size: 12px; font-weight: 600; color: var(--oc-teal-light); opacity: .9; margin-top: 3px; }
+  .proj-badge {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px; padding: 6px 12px; white-space: nowrap;
+  }
+  .proj-body { display: grid; grid-template-columns: 1fr 168px; gap: 18px; flex: 1; min-height: 0; align-items: center; }
+  .proj-text { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .proj-text p { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.92); }
+  .proj-whoop { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .proj-whoop img {
+    width: 100%; border-radius: 12px; border: 2px solid rgba(255,255,255,.25);
+    box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+  .proj-whoop .cap { font-size: 11px; color: var(--oc-teal-light); font-weight: 600; }
+  /* age progress */
+  .age-track { margin-top: 4px; }
+  .age-bar { position: relative; height: 10px; background: rgba(255,255,255,.18); border-radius: 6px; }
+  .age-fill {
+    position: absolute; left: 0; top: 0; height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, var(--amber), #f7c948);
+  }
+  .age-marks { display: flex; justify-content: space-between; margin-top: 7px; font-size: 11px; }
+  .age-marks b { display: block; font-size: 16px; font-weight: 800; }
+  .age-start { color: var(--red); }
+  .age-now { color: var(--amber); }
+  .age-target { color: #4dd8c0; }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 10px; text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .kpi-card .kpi-value {
+    font-size: 25px; font-weight: 800; color: var(--pg-navy);
+    margin-bottom: 4px;
+  }
+  .kpi-card .kpi-value.highlight { color: var(--red); }
+  .kpi-card .kpi-label {
+    font-size: 10px; font-weight: 600; color: var(--gray);
+    text-transform: uppercase; letter-spacing: .5px; white-space: nowrap;
+  }
+  .kpi-card .kpi-prev {
+    font-size: 10px; font-weight: 600; color: var(--gray);
+    margin-top: 4px; opacity: .8;
+  }
+  .kpi-card .kpi-prev s { text-decoration: line-through; }
+
+  /* ---------- Cost breakdown buckets ---------- */
+  .cost-section { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; min-height: 0; }
+  .cost-bucket {
+    flex: 1; min-height: 0; border: 1px solid var(--line); border-left: 5px solid var(--pg-blue);
+    border-radius: 12px; padding: 11px 15px; display: flex; flex-direction: column;
+    justify-content: center; gap: 7px; transition: background .2s, transform .15s, box-shadow .2s;
+  }
+  .cost-bucket.oc  { border-left-color: var(--pg-blue); }
+  .cost-bucket.pd  { border-left-color: var(--oc-teal); }
+  .cost-bucket.cut { border-left-color: var(--amber); }
+  .cost-bucket[data-goto] { cursor: pointer; }
+  .cost-bucket[data-goto]:hover {
+    background: var(--oc-teal-light); transform: translateX(4px); box-shadow: 0 4px 14px rgba(0,0,0,.07);
+  }
+  .cb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .cb-title { font-weight: 800; font-size: 15px; color: var(--pg-navy); }
+  .cb-title .cb-arrow { font-size: 13px; color: var(--oc-teal); margin-left: 6px; }
+  .cb-amount { font-size: 21px; font-weight: 800; color: var(--pg-navy); white-space: nowrap; }
+  .cb-amount .pct { font-size: 12px; font-weight: 700; color: var(--gray); margin-left: 7px; }
+  .cb-track { height: 7px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+  .cb-fill { height: 100%; border-radius: 6px; }
+  .cb-fill.oc  { background: linear-gradient(90deg, var(--pg-blue), var(--pg-light)); }
+  .cb-fill.pd  { background: linear-gradient(90deg, var(--oc-teal), #4dd8c0); }
+  .cb-fill.cut { background: linear-gradient(90deg, var(--amber), #f7c948); }
+  .cb-save { font-size: 12px; color: var(--text); line-height: 1.3; }
+  .cb-save strong { color: var(--pg-blue); font-weight: 700; }
+  .cb-formula {
+    font-size: 10.5px; color: var(--gray); background: var(--pg-pale);
+    border-radius: 6px; padding: 5px 9px; line-height: 1.25;
+  }
+  .cb-formula b { color: var(--pg-navy); font-weight: 700; }
+  /* hub: active vs dimmed buckets */
+  .cost-bucket.dim { opacity: .5; filter: grayscale(.25); }
+  .cost-bucket.step {
+    box-shadow: 0 0 0 3px var(--oc-teal-light), 0 8px 20px rgba(0,0,0,.1);
+    transform: translateX(2px);
+  }
+  .cost-bucket.step .cb-arrow { animation: nudge 1.1s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+  /* ---------- Opportunity deep-dive (redesigned) ---------- */
+  .opp2 { display: flex; flex-direction: column; gap: 18px; height: 100%; min-height: 0; }
+  /* top hero band */
+  .opp2-band {
+    position: relative; overflow: hidden; flex: 0 0 auto;
+    background: linear-gradient(120deg, var(--pg-navy) 0%, var(--pg-blue) 60%, #0a64c0 100%);
+    color: #fff; border-radius: 18px; padding: 26px 32px;
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px;
+  }
+  .opp2-band::after {
+    content: ""; position: absolute; right: -60px; top: -80px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,151,169,.32) 0%, transparent 70%); pointer-events: none;
+  }
+  .opp2-stat { text-align: center; padding-right: 32px; border-right: 1px solid rgba(255,255,255,.22); }
+  .opp2-stat .num { font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
+  .opp2-stat .meta { font-size: 12px; font-weight: 700; letter-spacing: .5px; color: var(--oc-teal-light); margin-top: 8px; text-transform: uppercase; }
+  .opp2-stat .meta b { color: #fff; font-size: 14px; }
+  .opp2-msg { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .opp2-msg .lead { font-size: 17px; font-weight: 700; line-height: 1.45; }
+  .opp2-msg .lead b { color: var(--oc-teal-light); }
+  .opp2-formula {
+    font-size: 12.5px; color: rgba(255,255,255,.95); background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 9px; padding: 9px 14px; line-height: 1.4;
+    display: inline-block; align-self: flex-start;
+  }
+  .opp2-formula b { color: #fff; }
+  /* the work — 3 pillar cards */
+  .opp2-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; }
+  .pillar {
+    background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--oc-teal);
+    border-radius: 14px; padding: 20px 22px; box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+  .pillar .pj-ico {
+    width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: var(--oc-teal-light); color: var(--oc-teal);
+  }
+  .pillar h4 { font-size: 15px; color: var(--pg-navy); font-weight: 800; line-height: 1.25; }
+  .pillar p { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+  .pillar p b { color: var(--pg-navy); font-weight: 700; }
+  /* status banner */
+  .opp2-status {
+    flex: 0 0 auto; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px;
+    background: #fffaf0; border: 1px solid #f3dcae; border-left: 5px solid var(--amber);
+    border-radius: 14px; padding: 16px 22px;
+  }
+  .opp2-status .pin {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: #fff;
+    background: var(--amber); border-radius: 20px; padding: 6px 14px; white-space: nowrap;
+  }
+  .opp2-status p { font-size: 14px; color: var(--text); line-height: 1.5; }
+  .opp2-status p b { color: var(--pg-navy); font-weight: 700; }
+
+  /* ---------- Material analysis (slide 8) ---------- */
+  .mat { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; }
+  /* top opportunity strip */
+  .mat-top {
+    flex: 0 0 auto; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px;
+    background: linear-gradient(120deg, #0a7c8a 0%, var(--oc-teal) 100%); color: #fff;
+    border-radius: 14px; padding: 16px 26px;
+  }
+  .mat-top .mt-stat { text-align: center; padding-right: 22px; border-right: 1px solid rgba(255,255,255,.25); }
+  .mat-top .mt-stat .n { font-size: 38px; font-weight: 800; line-height: 1; }
+  .mat-top .mt-stat .l { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin-top: 5px; opacity: .92; }
+  .mat-top .mt-msg { font-size: 14.5px; line-height: 1.45; }
+  .mat-top .mt-msg b { color: #fff; }
+  .mat-top .mt-msg .scope { display: inline-block; margin-top: 6px; font-size: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); border-radius: 16px; padding: 3px 12px; }
+  /* 3 rounds */
+  .mat-rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; }
+  .round {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; position: relative; overflow: hidden;
+  }
+  .round .rnum {
+    position: absolute; top: 20px; left: 22px; z-index: 2;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--pg-blue); color: #fff;
+    font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,61,165,.4);
+  }
+  .round .rimg {
+    flex: 1 1 auto; min-height: 0; border-radius: 10px; overflow: hidden;
+    background: var(--pg-pale); display: flex; align-items: center; justify-content: center;
+  }
+  .round .rimg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .round h4 { font-size: 13.5px; color: var(--pg-navy); font-weight: 800; line-height: 1.2; flex: 0 0 auto; }
+  .round p { font-size: 12px; color: var(--text); line-height: 1.4; flex: 0 0 auto; }
+  .round p b { color: var(--pg-navy); font-weight: 700; }
+  .round .tag {
+    margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--oc-teal);
+    background: var(--oc-teal-light); border-radius: 14px; padding: 4px 11px; align-self: flex-start; flex: 0 0 auto;
+  }
+  /* outcome + next step */
+  .mat-bottom { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mat-box { border-radius: 14px; padding: 11px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .mat-box .bl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; }
+  .mat-box p { font-size: 12px; line-height: 1.4; }
+  .mat-box p b { font-weight: 700; }
+  .mat-outcome { background: #fff7f3; border: 1px solid #f3cdbd; border-left: 5px solid var(--red); }
+  .mat-outcome .bl { color: var(--red); }
+  .mat-outcome p { color: var(--text); }
+  .mat-outcome p b { color: var(--pg-navy); }
+  .mat-next { background: var(--pg-pale); border: 1px solid #c7ddf6; border-left: 5px solid var(--pg-blue); }
+  .mat-next .bl { color: var(--pg-blue); }
+  .mat-next p { color: var(--text); }
+  .mat-next p b { color: var(--pg-navy); }
+
+  /* ---------- Budget tree (slide 4) ---------- */
+  .budget-wrap { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 16px; }
+  .tree { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .tree ul { display: flex; justify-content: center; position: relative; padding-top: 22px; list-style: none; }
+  .tree li {
+    list-style: none; position: relative; padding: 22px 14px 0;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .tree li::before, .tree li::after {
+    content: ''; position: absolute; top: 0; right: 50%; width: 50%; height: 22px; border-top: 2px solid #c9d6e5;
+  }
+  .tree li::after { right: auto; left: 50%; border-left: 2px solid #c9d6e5; }
+  .tree li:first-child::before, .tree li:last-child::after { border: 0; }
+  .tree li:last-child::before { border-right: 2px solid #c9d6e5; }
+  .tree li:only-child::before, .tree li:only-child::after { display: none; }
+  .tree ul ul::before {
+    content: ''; position: absolute; top: 0; left: 50%; height: 22px; border-left: 2px solid #c9d6e5;
+  }
+  .tree .node {
+    position: relative; z-index: 1; background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 12px; padding: 12px 18px; box-shadow: 0 3px 10px rgba(0,0,0,.06);
+    text-align: center; min-width: 124px;
+  }
+  .tree .node .t { font-weight: 800; color: var(--pg-navy); font-size: 15px; line-height: 1.2; }
+  .tree .node .s { display: block; font-size: 10.5px; color: var(--gray); margin-top: 3px; font-weight: 600; line-height: 1.35; }
+  .tree .node.root { background: linear-gradient(120deg, #00337e, var(--pg-navy)); border: none; padding: 16px 28px; }
+  .tree .node.root .t { color: #fff; font-size: 19px; }
+  .tree .node.root .s { color: #cfe0f5; font-size: 11.5px; }
+  .tree .node.branch { border-color: #b9cbe2; }
+  .tree .node.branch .t { font-size: 16px; }
+  .tree .node.leaf { padding: 10px 16px; min-width: 110px; }
+  .tree .node.dim { opacity: .5; }
+  .tree .node.focus {
+    border: 2px solid var(--oc-teal); background: #f2fdfe;
+    box-shadow: 0 0 0 4px var(--oc-teal-light), 0 6px 16px rgba(0,151,169,.22);
+  }
+  .tree .node.focus .t { color: #067382; }
+  .tree .node .bdg {
+    display: inline-block; margin-top: 7px; font-size: 9.5px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--oc-teal);
+    padding: 3px 10px; border-radius: 12px;
+  }
+  .tree-foot {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 16px;
+    background: var(--pg-pale); border: 1px solid #c7ddf6; border-left: 5px solid var(--oc-teal);
+    border-radius: 12px; padding: 13px 22px;
+  }
+  .tree-foot .ic { font-size: 26px; flex: 0 0 auto; }
+  .tree-foot p { font-size: 14px; color: var(--text); line-height: 1.5; }
+  .tree-foot p b { color: var(--pg-navy); font-weight: 800; }
+  .tree-foot .go {
+    margin-left: auto; flex: 0 0 auto; background: var(--oc-teal); color: #fff; font-weight: 700;
+    font-size: 13px; padding: 8px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  /* ---------- Top-5 tables ---------- */
+  .top5-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; height: 100%; }  .top5-panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; display: flex; flex-direction: column;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04); overflow: hidden;
+  }
+  .top5-panel h3 {
+    font-size: 14px; color: var(--pg-navy); margin-bottom: 12px; font-weight: 700;
+    border-bottom: 2px solid var(--oc-teal); padding-bottom: 8px;
+  }
+  .top5-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .top5-table th {
+    text-align: left; font-weight: 700; color: var(--gray); text-transform: uppercase;
+    letter-spacing: .5px; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 10px;
+  }
+  .top5-table td {
+    padding: 7px 4px; border-bottom: 1px solid #f1f5f9; color: var(--text);
+  }
+  .top5-table tr:last-child td { border-bottom: none; }
+  .top5-table .num-cell { text-align: right; font-weight: 600; }
+  .top5-table .opp-cell { text-align: right; font-weight: 700; color: var(--red); }
+
+  /* ---------- Combined dashboard split ---------- */
+  .dash-split {
+    flex: 1; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 26px;
+    min-height: 0;
+  }
+  .dash-col {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; display: flex; flex-direction: column;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04); min-height: 0; overflow: hidden;
+  }
+  .dash-col-title {
+    font-size: 14px; font-weight: 700; color: var(--pg-navy);
+    border-bottom: 2px solid var(--oc-teal); padding-bottom: 8px; margin-bottom: 14px;
+  }
+  .dash-col .cost-section { flex: 1; gap: 14px; justify-content: space-between; }
+  .dash-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .dash-tab {
+    flex: 1; background: #eef1f6; border: 1px solid var(--line); color: var(--gray);
+    font-size: 12px; font-weight: 700; padding: 9px 8px; border-radius: 8px;
+    cursor: pointer; transition: all .2s; text-transform: uppercase; letter-spacing: .4px;
+  }
+  .dash-tab:hover { background: var(--pg-pale); color: var(--pg-blue); }
+  .dash-tab.active { background: var(--oc-teal); color: #fff; border-color: var(--oc-teal); }
+  .dash-tabpane { display: none; flex: 1; min-height: 0; }
+  .dash-tabpane.active { display: flex; flex-direction: column; }
+  .dash-tabpane .top5-table { font-size: 13px; height: 100%; }
+  .dash-tabpane .top5-table th { font-size: 11px; padding: 8px 6px; }
+  .dash-tabpane .top5-table tbody tr { height: 0; }
+  .dash-tabpane .top5-table td { padding: 6px; }
+  .dash-img-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: var(--pg-pale); border-radius: 10px; padding: 12px;
+  }
+  .dash-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+
+  /* ---------- Tool detail (2-panel) ---------- */
+  .tool-detail {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 100%;
+  }
+  .tool-panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px; display: flex; flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .tool-panel h3 {
+    font-size: 16px; color: var(--pg-navy); margin-bottom: 14px; font-weight: 700;
+  }
+  .tool-panel .tp-body {
+    flex: 1; border: 2px dashed var(--line); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #aab2bd; font-style: italic; font-size: 13px; padding: 16px;
+  }
+
+  /* ---------- Shipment tracking briefing (slide 10) ---------- */
+  .track { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 12px; }
+  .track-bridge {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(120deg, #fff4e0, #fffaf2); border: 1px solid #f3dcae;
+    border-left: 5px solid var(--amber); border-radius: 12px; padding: 10px 20px;
+  }
+  .track-bridge .ic { font-size: 23px; flex: 0 0 auto; }
+  .track-bridge p { font-size: 13px; line-height: 1.4; color: var(--text); }
+  .track-bridge p b { color: var(--pg-navy); font-weight: 800; }
+  .track-kpis { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr) 1.3fr; gap: 12px; }
+  .tk-card {
+    border-radius: 12px; padding: 11px 16px; color: #fff; position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(135deg, #0a7c8a, var(--oc-teal));
+  }
+  .tk-card.hon { background: linear-gradient(135deg, #00337e, var(--pg-blue)); }
+  .tk-card.iot { background: linear-gradient(135deg, #4a5568, #6b7280); }
+  .tk-card .v { font-size: 30px; font-weight: 800; line-height: 1; }
+  .tk-card .l { font-size: 11px; font-weight: 700; margin-top: 4px; }
+  .tk-card .sub { font-size: 9.5px; opacity: .85; margin-top: 2px; }
+  .tk-card .pin { position: absolute; top: 9px; right: 11px; font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; background: rgba(255,255,255,.22); border-radius: 10px; padding: 2px 7px; }
+  .tk-meta { background: var(--pg-pale); border: 1px solid #c7ddf6; border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+  .tk-meta .nm { font-size: 12px; font-weight: 800; color: var(--pg-navy); line-height: 1.25; }
+  .tk-meta .wn { font-size: 10.5px; color: var(--gray); font-weight: 600; }
+  .tk-meta .wn b { color: var(--red); }
+  .track-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.05fr 1fr; gap: 12px; }
+  .tpanel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+    padding: 13px 15px; display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04); overflow: hidden;
+  }
+  .tpanel > h4 { font-size: 12.5px; color: var(--pg-navy); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; flex: 0 0 auto; }
+  .trow { display: flex; gap: 9px; align-items: flex-start; }
+  .trow .tk { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #fff; background: var(--oc-teal); border-radius: 8px; padding: 3px 8px; min-width: 58px; text-align: center; }
+  .trow .tk.blue { background: var(--pg-blue); }
+  .trow .tk.red { background: var(--red); }
+  .trow .td { font-size: 11px; color: var(--text); line-height: 1.35; }
+  .trow .td b { color: var(--pg-navy); font-weight: 700; }
+  .vrow { display: flex; gap: 9px; align-items: flex-start; }
+  .vrow .vn { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px; background: var(--pg-blue); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .vrow .vd { font-size: 11px; color: var(--text); line-height: 1.35; }
+  .vrow .vd b { color: var(--pg-navy); font-weight: 800; }
+  .htab { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  .htab th { text-align: left; color: var(--gray); font-weight: 700; padding: 2px 4px; border-bottom: 1px solid var(--line); text-transform: uppercase; font-size: 9px; letter-spacing: .3px; }
+  .htab th.rr { text-align: right; }
+  .htab td { padding: 3px 4px; border-bottom: 1px solid #f1f5f9; color: var(--text); }
+  .htab td.r { text-align: right; font-weight: 800; }
+  .htab td.r.bad { color: var(--red); }
+  .htab td.r.warn { color: #b8860b; }
+  .hnote { font-size: 10px; color: var(--gray); line-height: 1.4; margin-top: auto; }
+  .hnote b { color: var(--pg-navy); }
+  .track-status {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(120deg, #e7f7ee, #f3fbf6); border: 1px solid #bfe6cd;
+    border-left: 5px solid var(--accent); border-radius: 12px; padding: 9px 20px;
+  }
+  .track-status .ts-pill {
+    flex: 0 0 auto; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+    color: #fff; background: var(--accent); border-radius: 14px; padding: 5px 13px;
+  }
+  .track-status p { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+  .track-status p b { color: var(--pg-navy); font-weight: 800; }
+
+  /* ---------- Cost map / OCNAMap (slide 11) ---------- */
+  .cmap { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 12px; }
+  .cmap-intro {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(120deg, var(--pg-pale), #f6faff); border: 1px solid #c7ddf6;
+    border-left: 5px solid var(--pg-blue); border-radius: 12px; padding: 10px 20px;
+  }
+  .cmap-intro .ic { font-size: 23px; flex: 0 0 auto; }
+  .cmap-intro p { font-size: 13px; line-height: 1.4; color: var(--text); }
+  .cmap-intro p b { color: var(--pg-navy); font-weight: 800; }
+  .cmap-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  .cmap-visual {
+    background: linear-gradient(135deg, #f4f8fd, #eaf2fb); border: 1px solid #c7ddf6; border-radius: 14px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden;
+  }
+  .cmap-visual h4 { font-size: 12.5px; color: var(--pg-navy); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; flex: 0 0 auto; }
+  .cmap-pic { flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; background: #dde9f6; display: flex; align-items: center; justify-content: center; }
+  .cmap-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cmap-pic .ph { color: #8aa4c4; font-style: italic; font-size: 12px; }
+  .cmap-metrics { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .cmm { background: #fff; border: 1px solid #d4e3f5; border-radius: 9px; padding: 6px 4px; text-align: center; }
+  .cmm .l { font-size: 8.5px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: .2px; line-height: 1.2; }
+  .cmm .ic2 { font-size: 14px; }
+  .cmap-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .cmap-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 13px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04); display: flex; flex-direction: column; gap: 7px;
+  }
+  .cmap-card h4 { font-size: 12px; color: var(--pg-navy); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+  .cmap-card .stat-line { display: flex; align-items: baseline; gap: 8px; }
+  .cmap-card .stat-line .big { font-size: 26px; font-weight: 800; color: var(--pg-blue); line-height: 1; }
+  .cmap-card .stat-line .cap { font-size: 11px; color: var(--gray); font-weight: 600; }
+  .cmap-feat { display: flex; gap: 9px; align-items: flex-start; }
+  .cmap-feat .fi { flex: 0 0 auto; font-size: 15px; }
+  .cmap-feat .ft { font-size: 11.5px; color: var(--text); line-height: 1.35; }
+  .cmap-feat .ft b { color: var(--pg-navy); font-weight: 700; }
+  .cmap-next {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(120deg, #e7f7ee, #f3fbf6); border: 1px solid #bfe6cd;
+    border-left: 5px solid var(--accent); border-radius: 12px; padding: 9px 20px;
+  }
+  .cmap-next .ts-pill { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--accent); border-radius: 14px; padding: 5px 13px; }
+  .cmap-next p { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+  .cmap-next p b { color: var(--pg-navy); font-weight: 800; }
+
+  /* backhaul next-step visual */
+  .backhaul {
+    flex: 1; min-height: 0; background: linear-gradient(135deg, #f1faf4, #eafaf0);
+    border: 1px solid #bfe6cd; border-radius: 13px; padding: 12px 16px 14px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .backhaul .bh-head { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+  .backhaul .bh-head .ts-pill { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--accent); border-radius: 12px; padding: 4px 11px; }
+  .backhaul .bh-head .ttl { font-size: 12px; font-weight: 800; color: var(--pg-navy); }
+  .bh-diagram { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; position: relative; padding: 4px 6px; }
+  .bh-leg { display: flex; align-items: center; gap: 8px; }
+  .bh-node {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: #fff; border: 1.5px solid #cfe0f5; border-radius: 11px; padding: 7px 4px; width: 86px; text-align: center;
+  }
+  .bh-node .em { font-size: 19px; line-height: 1; }
+  .bh-node .nm { font-size: 9.5px; font-weight: 800; color: var(--pg-navy); line-height: 1.15; }
+  .bh-node.plant { border-color: #b9cbe2; }
+  .bh-node.dc { border-color: #9ad3a8; }
+  .bh-node.raw { border-color: #f0c98a; }
+  .bh-arrow { flex: 1; position: relative; height: 24px; display: flex; align-items: center; }
+  .bh-arrow .bar { width: 100%; height: 3px; border-radius: 2px; }
+  .bh-arrow.out .bar { background: linear-gradient(90deg, var(--pg-light), var(--pg-blue)); }
+  .bh-arrow.back .bar { background: linear-gradient(90deg, var(--amber), var(--accent)); }
+  .bh-arrow::after {
+    content: ''; position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+    border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent;
+  }
+  .bh-arrow.out::after { border-left-color: var(--pg-blue); }
+  .bh-arrow.back { transform: scaleX(-1); }
+  .bh-arrow.back::after { border-left-color: var(--accent); }
+  .bh-arrow .cap { position: absolute; left: 50%; top: -1px; transform: translate(-50%, -100%); font-size: 9px; font-weight: 700; color: var(--gray); white-space: nowrap; }
+  .bh-arrow.back .cap { transform: translate(-50%, -100%) scaleX(-1); }
+  .bh-connect { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 3px 0; }
+  .bh-connect .dline { width: 1px; height: 14px; border-left: 2px dashed var(--accent); }
+  .bh-radius { font-size: 9px; font-weight: 700; color: var(--accent); background: #e7f7ee; border: 1px dashed #9ad3a8; border-radius: 12px; padding: 2px 9px; }
+  .bh-foot { flex: 0 0 auto; font-size: 10.5px; color: var(--text); line-height: 1.35; }
+  .bh-foot b { color: var(--pg-navy); font-weight: 800; }
+
+  /* ---------- Section divider slide ---------- */
+  .divider-slide {
+    background: linear-gradient(120deg, var(--pg-blue), var(--pg-navy));
+    color: #fff; justify-content: center; align-items: center; text-align: center; padding: 0 96px;
+    position: relative; overflow: hidden;
+  }
+  .divider-slide::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--oc-teal), var(--pg-light), var(--oc-teal));
+  }
+  .divider-slide .eyebrow { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--oc-teal); margin-bottom: 18px; }
+  .divider-slide h1 { font-size: 92px; font-weight: 900; line-height: 1.05; letter-spacing: 1px; }
+  .divider-slide .sub { font-size: 18px; color: var(--pg-light); margin-top: 14px; font-weight: 400; max-width: 40ch; }
+
+  /* ---------- Clickable elements ---------- */
+  [data-goto] {
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  [data-goto]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,151,169,.15);
+  }
+  .agenda-item[data-goto]:hover { border-left-color: var(--pg-blue); background: var(--pg-pale); transform: translateY(-2px); }
+
+  /* ---------- Navigation ---------- */
+  .nav { position: fixed; bottom: 16px; right: 24px; display: flex; gap: 8px; z-index: 50; }
+  .nav button {
+    background: var(--pg-blue); color: #fff; border: none; border-radius: 8px;
+    width: 40px; height: 40px; font-size: 18px; cursor: pointer; transition: background .2s;
+  }
+  .nav button:hover { background: var(--pg-navy); }
+  .nav button:disabled { background: #b8c2d0; cursor: not-allowed; }
+  .counter {
+    position: fixed; bottom: 24px; left: 24px; z-index: 50;
+    font-size: 13px; color: #fff; background: rgba(0,0,0,.35);
+    padding: 6px 14px; border-radius: 20px;
+  }
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--pg-blue), var(--oc-teal)); z-index: 60; transition: width .35s; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="stage" id="stage">
+<div class="deck" id="deck">
+
+  <!-- ═══════════════ SLIDE 0 — TITLE ═══════════════ -->
+  <section class="slide title-slide active">
+    <div class="title-logos">
+      <img class="tl-oc" src="assets/oralcare.webp" alt="Oral Care">
+    </div>
+    <h1>T&amp;W HPN &mdash; 1st Review</h1>
+  </section>
+
+  <!-- ═══════════════ SLIDE 1 — AGENDA ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Agenda</span>
+      <div>
+        <div class="kicker">Today's Session</div>
+        <h2>What We'll Cover</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="agenda-center">
+        <div class="agenda-grid">
+          <div class="agenda-item" data-goto="2"><div class="num">01</div><div><h3>About Me</h3><p>Background &amp; role</p></div></div>
+          <div class="agenda-item" data-goto="3"><div class="num">02</div><div><h3>Where's the Gap?</h3><p>VFR reporting &amp; cost opportunity</p></div></div>
+          <div class="agenda-item" data-goto="4"><div class="num">03</div><div><h3>Cost Map</h3><p>Lane cost visibility</p></div></div>
+          <div class="agenda-item" data-goto="5"><div class="num">04</div><div><h3>Order Creation</h3><p>Build fuller truckloads</p></div></div>
+          <div class="agenda-item" data-goto="7"><div class="num">05</div><div><h3>Material Analysis</h3><p>Pallet design deep-dive</p></div></div>
+          <div class="agenda-item" data-goto="9"><div class="num">06</div><div><h3>Shipment Tracking</h3><p>Cut &amp; carrier performance</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 2 — ABOUT ME ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge">01</span>
+      <div>
+        <div class="kicker">Introduction</div>
+        <h2>About Me</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="about">
+        <!-- LEFT: identity + facts -->
+        <div class="about-card">
+          <div class="about-id">
+            <img class="about-photo" src="assets/me.jpg" alt="photo">
+            <div>
+              <h3>Essam Ahmed</h3>
+              <div class="role">NA Oral Care · T&amp;W Capability Leader</div>
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div class="lbl">Education</div>
+            <div class="edu-line">B.Sc. Electrical Engineering<span>Class of 2020</span></div>
+          </div>
+
+          <div class="about-block">
+            <div class="lbl">Experience</div>
+            <div class="timeline">
+              <div class="tl-item"><span class="tl-role">X-Intern · P&amp;G</span><span class="tl-dur">1.5 yrs</span></div>
+              <div class="tl-item"><span class="tl-role">AMA-W · PD Digitization Leader</span><span class="tl-dur">2 yrs</span></div>
+              <div class="tl-item"><span class="tl-role">SA · T.Ops Manager</span><span class="tl-dur">1 yr</span></div>
+              <div class="tl-item"><span class="tl-role">SMO · Digitization Senior Manager</span><span class="tl-dur">3 mos</span></div>
+              <div class="tl-item cur"><span class="tl-role">NA Oral Care · T&amp;W Capability Leader</span><span class="tl-dur">2 mos</span></div>
+            </div>
+          </div>
+
+          <div class="about-block">
+            <div class="lbl">Off the Clock</div>
+            <div class="chips">
+              <span class="chip teal">🏋️ Gym / CrossFit</span>
+              <span class="chip">⚽ Liverpool · Barça</span>
+              <span class="chip">🏸 Badminton</span>
+              <span class="chip">⌚ WHOOP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Project 29 -->
+        <div class="about-card proj-card">
+          <div class="proj-head">
+            <div class="pj-title">Project 29<span>My most interesting personal project right now</span></div>
+            <div class="proj-badge">Goal · 9 Nov 2026</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-text">
+              <p>The challenge: make my <b>biological age</b> match my real age — exactly <b>29</b> — on my 29th birthday.</p>
+              <p>WHOOP first clocked me at a <b>33-yr</b> biological age (vs. 28.5 actual) — low activity and a weak resting heart rate from smoking.</p>
+              <p><b>6 months smoke-free</b> and training consistently, I'm already down to <b>31.5</b> — and closing the gap.</p>
+
+              <div class="age-track">
+                <div class="age-bar"><div class="age-fill" style="width:37.5%;"></div></div>
+                <div class="age-marks">
+                  <span class="age-start">Start<b>33</b></span>
+                  <span class="age-now">Now<b>31.5</b></span>
+                  <span class="age-target">Target<b>29</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="proj-whoop">
+              <img src="assets/whoop.jpg" alt="WHOOP biological age">
+              <div class="cap">WHOOP · current read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 3 — T&W BUDGET TREE ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">The Starting Point</span>
+      <div>
+        <div class="kicker">Opportunistic Approach · Follow the Opportunity</div>
+        <h2>Where's the Gap? — T&amp;W Budget So Far</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="budget-wrap">
+        <div class="tree">
+          <ul>
+            <li>
+              <div class="node root">
+                <div class="t">T&amp;W Budget</div>
+                <span class="s">Transportation &amp; Warehouse — spend so far</span>
+              </div>
+              <ul>
+                <li>
+                  <div class="node branch">
+                    <div class="t">🚚 Transportation</div>
+                    <span class="s">Moving product between sites &amp; to customers</span>
+                  </div>
+                  <ul>
+                    <li>
+                      <div class="node leaf focus">
+                        <div class="t">📍 Intersite Shipments</div>
+                        <span class="bdg">Our focus — start here</span>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="node leaf dim">
+                        <div class="t">Customer Shipments</div>
+                        <span class="s">Later phase</span>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <div class="node branch dim">
+                    <div class="t">🏬 Warehouse</div>
+                    <span class="s">Storing &amp; handling product</span>
+                  </div>
+                  <ul>
+                    <li><div class="node leaf dim"><div class="t">Handling In</div></div></li>
+                    <li><div class="node leaf dim"><div class="t">Handling Out</div></div></li>
+                    <li><div class="node leaf dim"><div class="t">Storage</div></div></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 4 — TOOL 1: COST MAP (OCNAMap) ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 1</span>
+      <div>
+        <div class="kicker">OCNAMap · Intersite Supply Chain Lane Analytics · Product 150</div>
+        <h2>Lane Cost Map &amp; Benchmarking</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="cmap">
+
+        <!-- intro -->
+        <div class="cmap-intro">
+          <div class="ic">🗺️</div>
+          <p>Today we have <b>no visibility on intersite transportation cost — or cost per mile</b>. This <b>interactive North America map</b> of every intersite lane makes that fragmented cost <b>visible, comparable, and easy to benchmark</b> per lane. It's an <b>overall North America view</b>, not Oral Care only.</p>
+        </div>
+
+        <div class="cmap-grid">
+
+          <!-- left: visual + metric chips -->
+          <div class="cmap-visual">
+            <h4>Every intersite lane, across NA</h4>
+            <div class="cmap-pic"><img src="assets/costmap.jpg" alt="North America intersite lane cost map"></div>
+            <div class="cmap-metrics">
+              <div class="cmm"><div class="ic2">📦</div><div class="l"># Shipments</div></div>
+              <div class="cmm"><div class="ic2">💲</div><div class="l">Median T-Cost</div></div>
+              <div class="cmm"><div class="ic2">⬆️</div><div class="l">Max Cost</div></div>
+              <div class="cmm"><div class="ic2">⬇️</div><div class="l">Min Cost</div></div>
+              <div class="cmm"><div class="ic2">📏</div><div class="l">Median Distance</div></div>
+              <div class="cmm"><div class="ic2">⛽</div><div class="l">Fuel Cost</div></div>
+              <div class="cmm"><div class="ic2">🧾</div><div class="l">Cost excl. Fuel</div></div>
+              <div class="cmm"><div class="ic2">🚛</div><div class="l">Load Count</div></div>
+            </div>
+          </div>
+
+          <!-- right: scale + capabilities -->
+          <div class="cmap-side">
+            <div class="cmap-card">
+              <h4>The data</h4>
+              <div class="stat-line"><span class="big">582</span><span class="cap">intersite lanes from SAP + TMS, aggregated on Databricks</span></div>
+            </div>
+            <div class="cmap-card">
+              <h4>What you can do</h4>
+              <div class="cmap-feat"><span class="fi">🎯</span><span class="ft"><b>Filter by source plant &amp; destination</b> — map and stats update in real time for any lane.</span></div>
+              <div class="cmap-feat"><span class="fi">⛽</span><span class="ft">See cost split into <b>fuel vs. non-fuel</b>, plus distance, loads &amp; shipment volume.</span></div>
+              <div class="cmap-feat"><span class="fi">📊</span><span class="ft">Easier <b>benchmarking &amp; reporting on average cost per lane</b> — spot high-cost lanes visually.</span></div>
+            </div>
+
+            <!-- next step — visual backhaul loop -->
+            <div class="backhaul">
+              <div class="bh-head">
+                <span class="ts-pill">Next step</span>
+                <span class="ttl">The loop project</span>
+              </div>
+              <div class="bh-diagram">
+                <div class="bh-leg">
+                  <div class="bh-node plant"><span class="em">🏭</span><span class="nm">Plant</span></div>
+                  <div class="bh-arrow out"><span class="cap">deliver OC product (full)</span><div class="bar"></div></div>
+                  <div class="bh-node dc"><span class="em">🏬</span><span class="nm">Destination DC</span></div>
+                </div>
+                <div class="bh-connect"><span class="bh-radius">↘ raw-material source within radius</span></div>
+                <div class="bh-leg">
+                  <div class="bh-node plant"><span class="em">🏭</span><span class="nm">Plant</span></div>
+                  <div class="bh-arrow back"><span class="cap">backhaul — return loaded</span><div class="bar"></div></div>
+                  <div class="bh-node raw"><span class="em">📦</span><span class="nm">Raw material</span></div>
+                </div>
+              </div>
+              <div class="bh-foot">Add <b>raw-material shipments</b>, compute a <b>radius around each destination</b> + return timings → trucks come back loaded instead of empty, <b>cutting empty miles</b>.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 5 — TOOL 2: FILL RATE (EXEC DASHBOARD) ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 2</span>
+      <div>
+        <div class="kicker">Oral Care · Jun 2025 → Today</div>
+        <h2>Fill Rate &amp; Cost Opportunity</h2>
+      </div>
+    </div>
+    <div class="slide-body" style="display:flex; flex-direction:column;">
+      <!-- KPI Cards -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-value">~37K</div>
+          <div class="kpi-label">OC Shipments</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">55%</div>
+          <div class="kpi-label">Avg VFR</div>
+          <div class="kpi-prev">was <s>56.3%</s></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">77%</div>
+          <div class="kpi-label">Avg WFR</div>
+          <div class="kpi-prev">was <s>86.6%</s></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">85%</div>
+          <div class="kpi-label">Avg DFR</div>
+          <div class="kpi-prev">was <s>92.6%</s></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">$21.1M</div>
+          <div class="kpi-label">Total Freight $</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value highlight">$4.33M</div>
+          <div class="kpi-label">Total Opportunity</div>
+          <div class="kpi-prev">was <s>$2.43M</s></div>
+        </div>
+      </div>
+
+      <!-- Two columns: cost breakdown + tabbed drill-down -->
+      <div class="dash-split">
+        <!-- LEFT: Cost breakdown -->
+        <div class="dash-col">
+          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
+          <div class="cost-section">
+            <div class="cost-bucket oc">
+              <div class="cb-head">
+                <div class="cb-title">Order Creation</div>
+                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
+              <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
+              <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
+            </div>
+
+            <div class="cost-bucket pd dim">
+              <div class="cb-head">
+                <div class="cb-title">Pallet Design</div>
+                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
+              <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
+              <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
+            </div>
+
+            <div class="cost-bucket cut dim">
+              <div class="cb-head">
+                <div class="cb-title">Cut Opportunity</div>
+                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
+              <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
+              <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Reporting methodology change -->
+        <div class="dash-col">
+          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
+          <div class="dash-img-wrap">
+            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 6 — HUB B: PALLET DESIGN ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 2</span>
+      <div>
+        <div class="kicker">Back to the gap · pick the next lever</div>
+        <h2>Fill Rate &amp; Cost Opportunity</h2>
+      </div>
+    </div>
+    <div class="slide-body" style="display:flex; flex-direction:column;">
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-value">~37K</div><div class="kpi-label">OC Shipments</div></div>
+        <div class="kpi-card"><div class="kpi-value">55%</div><div class="kpi-label">Avg VFR</div><div class="kpi-prev">was <s>56.3%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">77%</div><div class="kpi-label">Avg WFR</div><div class="kpi-prev">was <s>86.6%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Avg DFR</div><div class="kpi-prev">was <s>92.6%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">$21.1M</div><div class="kpi-label">Total Freight $</div></div>
+        <div class="kpi-card"><div class="kpi-value highlight">$4.33M</div><div class="kpi-label">Total Opportunity</div><div class="kpi-prev">was <s>$2.43M</s></div></div>
+      </div>
+      <div class="dash-split">
+        <div class="dash-col">
+          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
+          <div class="cost-section">
+            <div class="cost-bucket oc dim">
+              <div class="cb-head">
+                <div class="cb-title">Order Creation</div>
+                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
+              <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
+              <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
+            </div>
+            <div class="cost-bucket pd step" data-goto="7">
+              <div class="cb-head">
+                <div class="cb-title">Pallet Design<span class="cb-arrow">&#9656;</span></div>
+                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
+              <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
+              <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
+            </div>
+            <div class="cost-bucket cut dim">
+              <div class="cb-head">
+                <div class="cb-title">Cut Opportunity</div>
+                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
+              <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
+              <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-col">
+          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
+          <div class="dash-img-wrap">
+            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 8 — TOOL 2: MATERIAL ANALYSIS ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 3</span>
+      <div>
+        <div class="kicker">Pallet Design Opportunity · $622K</div>
+        <h2>Material Analysis</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="mat">
+        <!-- TOP: the opportunity we're solving -->
+        <div class="mat-top">
+          <div class="mt-stat">
+            <div class="n">$622K</div>
+            <div class="l">Pallet Design Opp</div>
+          </div>
+          <div class="mt-msg">
+            We hunted for <b>double / triple-stacking opportunity</b> across every Oral Care material — running <b>3 rounds of checks</b> to see where pallets could carry more on top.
+            <span class="scope">Scope · all ~250 OC materials</span>
+          </div>
+        </div>
+
+        <!-- MIDDLE: the 3 rounds of checks -->
+        <div class="mat-rounds">
+          <div class="round">
+            <div class="rnum">1</div>
+            <div class="rimg"><img src="assets/round1.png" alt="baseline stack check"></div>
+            <h4>Baseline stack capacity</h4>
+            <p>Check each pallet's <b>weight &amp; volume</b> vs. truck limits, then compare what it <i>could</i> carry on top against the <b>warehouse system</b> count.</p>
+            <div class="tag">As-is vs. system</div>
+          </div>
+          <div class="round">
+            <div class="rnum">2</div>
+            <div class="rimg"><img src="assets/round2.png" alt="push max weight +10%"></div>
+            <h4>Push max weight +10%</h4>
+            <p>Raise the <b>max weight a pallet holds on top to 110%</b> — does it let us <b>add an extra pallet</b>?</p>
+            <div class="tag">Weight sensitivity</div>
+          </div>
+          <div class="round">
+            <div class="rnum">3</div>
+            <div class="rimg"><img src="assets/round3.jpg" alt="drop one layer"></div>
+            <h4>Drop one layer</h4>
+            <p>Remove a layer, recompute <b>height &amp; weight</b> — does the lower profile let us <b>stack an extra pallet</b>?</p>
+            <div class="tag">Height sensitivity</div>
+          </div>
+        </div>
+
+        <!-- BOTTOM: outcome + next step -->
+        <div class="mat-bottom">
+          <div class="mat-box mat-outcome">
+            <div class="bl">Outcome — we challenged the system numbers</div>
+            <p>We <b>challenged the numbers on the system</b> by running the <b>3 approaches above</b> across every Oral Care material.</p>
+          </div>
+          <div class="mat-box mat-next">
+            <div class="bl">Next Step — increase packing strength with MPD</div>
+            <p>Now we take it further — <b>communicate the value of the savings to MPD</b> to work on <b>increasing packing strength</b> and raising the weight limitation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 9 — HUB C: CUT OPPORTUNITY ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 2</span>
+      <div>
+        <div class="kicker">Back to the gap · pick the next lever</div>
+        <h2>Fill Rate &amp; Cost Opportunity</h2>
+      </div>
+    </div>
+    <div class="slide-body" style="display:flex; flex-direction:column;">
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-value">~37K</div><div class="kpi-label">OC Shipments</div></div>
+        <div class="kpi-card"><div class="kpi-value">55%</div><div class="kpi-label">Avg VFR</div><div class="kpi-prev">was <s>56.3%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">77%</div><div class="kpi-label">Avg WFR</div><div class="kpi-prev">was <s>86.6%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Avg DFR</div><div class="kpi-prev">was <s>92.6%</s></div></div>
+        <div class="kpi-card"><div class="kpi-value">$21.1M</div><div class="kpi-label">Total Freight $</div></div>
+        <div class="kpi-card"><div class="kpi-value highlight">$4.33M</div><div class="kpi-label">Total Opportunity</div><div class="kpi-prev">was <s>$2.43M</s></div></div>
+      </div>
+      <div class="dash-split">
+        <div class="dash-col">
+          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
+          <div class="cost-section">
+            <div class="cost-bucket oc dim">
+              <div class="cb-head">
+                <div class="cb-title">Order Creation</div>
+                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
+              <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
+              <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
+            </div>
+            <div class="cost-bucket pd dim">
+              <div class="cb-head">
+                <div class="cb-title">Pallet Design</div>
+                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
+              <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
+              <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
+            </div>
+            <div class="cost-bucket cut step" data-goto="9">
+              <div class="cb-head">
+                <div class="cb-title">Cut Opportunity<span class="cb-arrow">&#9656;</span></div>
+                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
+              </div>
+              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
+              <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
+              <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-col">
+          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
+          <div class="dash-img-wrap">
+            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 10 — TOOL 3: SHIPMENT TRACKING ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 4</span>
+      <div>
+        <div class="kicker">OCNA Intersite Shipment Tracking &amp; Performance · Product 151</div>
+        <h2>Measuring Carrier &amp; Lane Performance</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="track">
+
+        <!-- bridge narrative -->
+        <div class="track-bridge">
+          <div class="ic">🔁</div>
+          <p>A <b>late intersite shipment</b> means product arrives late at the destination warehouse — so it isn't on the shelf when the customer order ships, which <b>shows up as a cut</b>. To protect customer availability we have to track <b>where shipments slip — per carrier, per lane</b>.</p>
+        </div>
+
+        <!-- KPI row -->
+        <div class="track-kpis">
+          <div class="tk-card hon">
+            <div class="v">85.8%</div>
+            <div class="l">SOT 1st</div>
+            <div class="sub">shipped on the date first promised</div>
+          </div>
+          <div class="tk-card">
+            <div class="v">93.4%</div>
+            <div class="l">SOT Final</div>
+            <div class="sub">shipped vs. latest promise</div>
+          </div>
+          <div class="tk-card iot">
+            <div class="v">80.9%</div>
+            <div class="l">IOT</div>
+            <div class="sub">inventory / arrival on time</div>
+          </div>
+          <div class="tk-meta">
+            <div class="nm">Oral Care intersite freight</div>
+            <div class="wn">Snapshot covers the <b>past 2 months only</b> — ship dates 25 Apr → 18 Jun 2026.</div>
+            <div class="wn">4,363 measurable loads · 16.4% re-tendered.</div>
+          </div>
+        </div>
+
+        <!-- 3-panel body -->
+        <div class="track-grid">
+
+          <!-- views -->
+          <div class="tpanel">
+            <h4>The 3 views</h4>
+            <div class="vrow">
+              <span class="vn">A</span>
+              <span class="vd"><b>Performance Review</b> — load-grain scorecard: KPIs, RAG carrier &amp; lane scorecards, trend explorer, dropped-loads table.</span>
+            </div>
+            <div class="vrow">
+              <span class="vn">B</span>
+              <span class="vd"><b>Order Analysis</b> — per-load forensic timeline: 1st commit → final commit → shipped → RDD → arrival → goods receipt.</span>
+            </div>
+            <div class="vrow">
+              <span class="vn">C</span>
+              <span class="vd"><b>Operational Review</b> — live worklist: committed-but-not-shipped &amp; arrived-but-not-GR'd orders needing action today.</span>
+            </div>
+          </div>
+
+          <!-- carrier scorecard -->
+          <div class="tpanel">
+            <h4>Carrier scores</h4>
+            <table class="htab">
+              <thead><tr><th>Carrier</th><th class="rr">Loads</th><th class="rr">1st</th><th class="rr">Fin</th><th class="rr">IOT</th></tr></thead>
+              <tbody>
+                <tr><td>CPC Logistics</td><td class="r">1,068</td><td class="r">97.8</td><td class="r">98.3</td><td class="r">86.7</td></tr>
+                <tr><td>Schneider Nat'l</td><td class="r">864</td><td class="r">85.6</td><td class="r">95.4</td><td class="r bad">73.1</td></tr>
+                <tr><td>JB Hunt</td><td class="r">575</td><td class="r bad">77.2</td><td class="r warn">87.3</td><td class="r warn">77.6</td></tr>
+                <tr><td>CH Robinson</td><td class="r">301</td><td class="r">83.2</td><td class="r">93.4</td><td class="r">90.7</td></tr>
+                <tr><td>Amazon Log.</td><td class="r">292</td><td class="r">88.0</td><td class="r">98.6</td><td class="r">86.3</td></tr>
+                <tr><td>Swift</td><td class="r">240</td><td class="r">88.0</td><td class="r">91.7</td><td class="r warn">82.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- dropped shipments -->
+          <div class="tpanel">
+            <h4>Dropped shipments</h4>
+            <table class="htab">
+              <thead><tr><th>Carrier dropped from</th><th class="rr">Drops</th><th class="rr">Held</th><th class="rr">Rate</th></tr></thead>
+              <tbody>
+                <tr><td>Schneider Nat'l</td><td class="r">187</td><td class="r">1,003</td><td class="r warn">18.6%</td></tr>
+                <tr><td>CH Robinson</td><td class="r">120</td><td class="r">385</td><td class="r warn">31.2%</td></tr>
+                <tr><td>Amazon Log.</td><td class="r">70</td><td class="r">242</td><td class="r warn">28.9%</td></tr>
+                <tr><td>GHC Services</td><td class="r">48</td><td class="r">81</td><td class="r bad">59.3%</td></tr>
+                <tr><td>Lipsey Log.</td><td class="r">31</td><td class="r">56</td><td class="r bad">55.4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- project status -->
+        <div class="track-status">
+          <span class="ts-pill">Under validation</span>
+          <p>Goes <b>operational in ~2 weeks</b> — NATO will be auto-notified of <b>shipment delays</b> and <b>late warehouse arrivals</b>, with <b>monthly carrier-per-lane performance reporting</b> on Oral Care shipments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 11 — THANK YOU ═══════════════ -->
+  <section class="slide divider-slide">
+    <div>
+      <h1>Thank You</h1>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<div class="counter" id="counter">1 / 1</div>
+<div class="nav">
+  <button id="prevBtn" title="Previous (←)">&#8249;</button>
+  <button id="nextBtn" title="Next (→)">&#8250;</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const deck = document.getElementById('deck');
+
+  // Scale the fixed 1280x720 canvas to fit any screen identically
+  function fitDeck() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fitDeck);
+  fitDeck();
+
+  function show(n) {
+    idx = Math.max(0, Math.min(n, slides.length - 1));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = `${idx + 1} / ${slides.length}`;
+    progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === slides.length - 1;
+  }
+  nextBtn.onclick = () => show(idx + 1);
+  prevBtn.onclick = () => show(idx - 1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp')  { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End')  show(slides.length - 1);
+  });
+
+  // Interactive click-to-navigate
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => {
+      const target = parseInt(el.getAttribute('data-goto'), 10);
+      if (!isNaN(target)) show(target);
+    });
+  });
+
+  // Tabbed drill-down panel (scoped per dashboard)
+  document.querySelectorAll('.dash-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const scope = tab.closest('.dash-col');
+      const name = tab.getAttribute('data-tab');
+      scope.querySelectorAll('.dash-tab').forEach(t => t.classList.toggle('active', t === tab));
+      scope.querySelectorAll('.dash-tabpane').forEach(p =>
+        p.classList.toggle('active', p.getAttribute('data-pane') === name));
+    });
+  });
+
+  show(0);
+</script>
+</body>
+</html>
