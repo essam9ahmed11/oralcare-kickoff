@@ -703,6 +703,30 @@
     padding: 6px 14px; border-radius: 20px;
   }
   .progress { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--pg-blue), var(--oc-teal)); z-index: 60; transition: width .35s; }
+
+  /* ---- HPN review: Loop + Order Analysis ---- */
+  .loop-grid { flex:1; display:grid; grid-template-columns:1.05fr 0.95fr; gap:24px; min-height:0; }
+  .loop-steps { display:flex; flex-direction:column; gap:12px; justify-content:center; }
+  .loop-step { display:flex; gap:13px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--oc-teal); border-radius:12px; padding:13px 15px; }
+  .loop-step .sn { flex:none; width:28px; height:28px; border-radius:50%; background:var(--oc-teal); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .loop-step h4 { margin:0 0 3px; font-size:14.5px; color:var(--pg-navy); }
+  .loop-step p { margin:0; font-size:12px; color:var(--gray); line-height:1.4; }
+  .loop-shot { display:flex; flex-direction:column; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; min-height:0; }
+  .loop-shot .ls-head, .loop-rules .lr-head { display:flex; align-items:center; gap:9px; }
+  .loop-shot .ls-head .ttl, .loop-rules .lr-head .ttl { font-size:13px; font-weight:800; color:var(--pg-navy); }
+  .loop-shot .ls-pic { flex:1; min-height:0; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--pg-pale); display:flex; align-items:center; justify-content:center; }
+  .loop-shot .ls-pic img { width:100%; height:100%; object-fit:cover; }
+  .loop-shot .ls-ph { color:var(--pg-blue); font-weight:700; font-size:13px; opacity:.7; }
+  .loop-rules { display:flex; flex-direction:column; gap:9px; min-height:0; }
+  .loop-rules .lr-head { margin-bottom:2px; }
+  .loop-rules .loop-step { padding:10px 13px; }
+  .ts-pill.teal { background:var(--oc-teal); color:#fff; }
+  .oa-flow { display:flex; align-items:stretch; gap:7px; margin:6px 0; }
+  .oa-stage { flex:1; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--pg-blue); border-radius:10px; padding:11px 8px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+  .oa-stage.hl { border-top-color:var(--oc-teal); background:var(--oc-teal-light); }
+  .oa-stage .st { font-size:12px; font-weight:800; color:var(--pg-navy); }
+  .oa-stage .sd { font-size:10.5px; color:var(--gray); margin-top:3px; line-height:1.3; }
+  .oa-arrow { flex:none; align-self:center; color:var(--oc-teal); font-size:16px; font-weight:800; }
 </style>
 </head>
 <body>
@@ -719,172 +743,12 @@
     <h1>T&amp;W HPN &mdash; 1st Review</h1>
   </section>
 
-  <!-- ═══════════════ SLIDE 1 — AGENDA ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge teal">Agenda</span>
-      <div>
-        <div class="kicker">Today's Session</div>
-        <h2>What We'll Cover</h2>
-      </div>
-    </div>
-    <div class="slide-body">
-      <div class="agenda-center">
-        <div class="agenda-grid">
-          <div class="agenda-item" data-goto="2"><div class="num">01</div><div><h3>About Me</h3><p>Background &amp; role</p></div></div>
-          <div class="agenda-item" data-goto="3"><div class="num">02</div><div><h3>Where's the Gap?</h3><p>VFR reporting &amp; cost opportunity</p></div></div>
-          <div class="agenda-item" data-goto="4"><div class="num">03</div><div><h3>Cost Map</h3><p>Lane cost visibility</p></div></div>
-          <div class="agenda-item" data-goto="5"><div class="num">04</div><div><h3>Order Creation</h3><p>Build fuller truckloads</p></div></div>
-          <div class="agenda-item" data-goto="7"><div class="num">05</div><div><h3>Material Analysis</h3><p>Pallet design deep-dive</p></div></div>
-          <div class="agenda-item" data-goto="9"><div class="num">06</div><div><h3>Shipment Tracking</h3><p>Cut &amp; carrier performance</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SLIDE 2 — ABOUT ME ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge">01</span>
-      <div>
-        <div class="kicker">Introduction</div>
-        <h2>About Me</h2>
-      </div>
-    </div>
-    <div class="slide-body">
-      <div class="about">
-        <!-- LEFT: identity + facts -->
-        <div class="about-card">
-          <div class="about-id">
-            <img class="about-photo" src="assets/me.jpg" alt="photo">
-            <div>
-              <h3>Essam Ahmed</h3>
-              <div class="role">NA Oral Care · T&amp;W Capability Leader</div>
-            </div>
-          </div>
-
-          <div class="about-block">
-            <div class="lbl">Education</div>
-            <div class="edu-line">B.Sc. Electrical Engineering<span>Class of 2020</span></div>
-          </div>
-
-          <div class="about-block">
-            <div class="lbl">Experience</div>
-            <div class="timeline">
-              <div class="tl-item"><span class="tl-role">X-Intern · P&amp;G</span><span class="tl-dur">1.5 yrs</span></div>
-              <div class="tl-item"><span class="tl-role">AMA-W · PD Digitization Leader</span><span class="tl-dur">2 yrs</span></div>
-              <div class="tl-item"><span class="tl-role">SA · T.Ops Manager</span><span class="tl-dur">1 yr</span></div>
-              <div class="tl-item"><span class="tl-role">SMO · Digitization Senior Manager</span><span class="tl-dur">3 mos</span></div>
-              <div class="tl-item cur"><span class="tl-role">NA Oral Care · T&amp;W Capability Leader</span><span class="tl-dur">2 mos</span></div>
-            </div>
-          </div>
-
-          <div class="about-block">
-            <div class="lbl">Off the Clock</div>
-            <div class="chips">
-              <span class="chip teal">🏋️ Gym / CrossFit</span>
-              <span class="chip">⚽ Liverpool · Barça</span>
-              <span class="chip">🏸 Badminton</span>
-              <span class="chip">⌚ WHOOP</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Project 29 -->
-        <div class="about-card proj-card">
-          <div class="proj-head">
-            <div class="pj-title">Project 29<span>My most interesting personal project right now</span></div>
-            <div class="proj-badge">Goal · 9 Nov 2026</div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-text">
-              <p>The challenge: make my <b>biological age</b> match my real age — exactly <b>29</b> — on my 29th birthday.</p>
-              <p>WHOOP first clocked me at a <b>33-yr</b> biological age (vs. 28.5 actual) — low activity and a weak resting heart rate from smoking.</p>
-              <p><b>6 months smoke-free</b> and training consistently, I'm already down to <b>31.5</b> — and closing the gap.</p>
-
-              <div class="age-track">
-                <div class="age-bar"><div class="age-fill" style="width:37.5%;"></div></div>
-                <div class="age-marks">
-                  <span class="age-start">Start<b>33</b></span>
-                  <span class="age-now">Now<b>31.5</b></span>
-                  <span class="age-target">Target<b>29</b></span>
-                </div>
-              </div>
-            </div>
-            <div class="proj-whoop">
-              <img src="assets/whoop.jpg" alt="WHOOP biological age">
-              <div class="cap">WHOOP · current read</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SLIDE 3 — T&W BUDGET TREE ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge teal">The Starting Point</span>
-      <div>
-        <div class="kicker">Opportunistic Approach · Follow the Opportunity</div>
-        <h2>Where's the Gap? — T&amp;W Budget So Far</h2>
-      </div>
-    </div>
-    <div class="slide-body">
-      <div class="budget-wrap">
-        <div class="tree">
-          <ul>
-            <li>
-              <div class="node root">
-                <div class="t">T&amp;W Budget</div>
-                <span class="s">Transportation &amp; Warehouse — spend so far</span>
-              </div>
-              <ul>
-                <li>
-                  <div class="node branch">
-                    <div class="t">🚚 Transportation</div>
-                    <span class="s">Moving product between sites &amp; to customers</span>
-                  </div>
-                  <ul>
-                    <li>
-                      <div class="node leaf focus">
-                        <div class="t">📍 Intersite Shipments</div>
-                        <span class="bdg">Our focus — start here</span>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="node leaf dim">
-                        <div class="t">Customer Shipments</div>
-                        <span class="s">Later phase</span>
-                      </div>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <div class="node branch dim">
-                    <div class="t">🏬 Warehouse</div>
-                    <span class="s">Storing &amp; handling product</span>
-                  </div>
-                  <ul>
-                    <li><div class="node leaf dim"><div class="t">Handling In</div></div></li>
-                    <li><div class="node leaf dim"><div class="t">Handling Out</div></div></li>
-                    <li><div class="node leaf dim"><div class="t">Storage</div></div></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ═══════════════ SLIDE 4 — TOOL 1: COST MAP (OCNAMap) ═══════════════ -->
   <section class="slide">
     <div class="slide-head">
-      <span class="badge teal">Tool 1</span>
+      <span class="badge teal">Prerequisite · for The Loop</span>
       <div>
-        <div class="kicker">OCNAMap · Intersite Supply Chain Lane Analytics · Product 150</div>
+        <div class="kicker">OCNAMap · Intersite Lane Cost Analytics · Product 150</div>
         <h2>Lane Cost Map &amp; Benchmarking</h2>
       </div>
     </div>
@@ -894,7 +758,7 @@
         <!-- intro -->
         <div class="cmap-intro">
           <div class="ic">🗺️</div>
-          <p>Today we have <b>no visibility on intersite transportation cost — or cost per mile</b>. This <b>interactive North America map</b> of every intersite lane makes that fragmented cost <b>visible, comparable, and easy to benchmark</b> per lane. It's an <b>overall North America view</b>, not Oral Care only.</p>
+          <p>Today we have <b>no visibility on intersite transportation cost — or cost per mile</b>. This <b>interactive North America map</b> is a <b>one-stop shop for every Oral Care intersite lane</b> — surfacing the <b>important metrics per lane</b> (cost, cost/mile, distance, shipments, fuel split) so cost becomes <b>visible, comparable, and easy to benchmark</b>. It's an <b>overall North America view</b>, not one plant at a time.</p>
         </div>
 
         <div class="cmap-grid">
@@ -957,301 +821,59 @@
     </div>
   </section>
 
-  <!-- ═══════════════ SLIDE 5 — TOOL 2: FILL RATE (EXEC DASHBOARD) ═══════════════ -->
+  <!-- ═══════════════ SLIDE 2 — THE LOOP PROJECT ═══════════════ -->
   <section class="slide">
     <div class="slide-head">
-      <span class="badge teal">Tool 2</span>
+      <span class="badge teal">Tool 1</span>
       <div>
-        <div class="kicker">Oral Care · Jun 2025 → Today</div>
-        <h2>Fill Rate &amp; Cost Opportunity</h2>
-      </div>
-    </div>
-    <div class="slide-body" style="display:flex; flex-direction:column;">
-      <!-- KPI Cards -->
-      <div class="kpi-row">
-        <div class="kpi-card">
-          <div class="kpi-value">~37K</div>
-          <div class="kpi-label">OC Shipments</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">55%</div>
-          <div class="kpi-label">Avg VFR</div>
-          <div class="kpi-prev">was <s>56.3%</s></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">77%</div>
-          <div class="kpi-label">Avg WFR</div>
-          <div class="kpi-prev">was <s>86.6%</s></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">85%</div>
-          <div class="kpi-label">Avg DFR</div>
-          <div class="kpi-prev">was <s>92.6%</s></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">$21.1M</div>
-          <div class="kpi-label">Total Freight $</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value highlight">$4.33M</div>
-          <div class="kpi-label">Total Opportunity</div>
-          <div class="kpi-prev">was <s>$2.43M</s></div>
-        </div>
-      </div>
-
-      <!-- Two columns: cost breakdown + tabbed drill-down -->
-      <div class="dash-split">
-        <!-- LEFT: Cost breakdown -->
-        <div class="dash-col">
-          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
-          <div class="cost-section">
-            <div class="cost-bucket oc">
-              <div class="cb-head">
-                <div class="cb-title">Order Creation</div>
-                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
-              <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
-              <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
-            </div>
-
-            <div class="cost-bucket pd dim">
-              <div class="cb-head">
-                <div class="cb-title">Pallet Design</div>
-                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
-              <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
-              <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
-            </div>
-
-            <div class="cost-bucket cut dim">
-              <div class="cb-head">
-                <div class="cb-title">Cut Opportunity</div>
-                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
-              <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
-              <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Reporting methodology change -->
-        <div class="dash-col">
-          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
-          <div class="dash-img-wrap">
-            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SLIDE 6 — HUB B: PALLET DESIGN ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge teal">Tool 2</span>
-      <div>
-        <div class="kicker">Back to the gap · pick the next lever</div>
-        <h2>Fill Rate &amp; Cost Opportunity</h2>
-      </div>
-    </div>
-    <div class="slide-body" style="display:flex; flex-direction:column;">
-      <div class="kpi-row">
-        <div class="kpi-card"><div class="kpi-value">~37K</div><div class="kpi-label">OC Shipments</div></div>
-        <div class="kpi-card"><div class="kpi-value">55%</div><div class="kpi-label">Avg VFR</div><div class="kpi-prev">was <s>56.3%</s></div></div>
-        <div class="kpi-card"><div class="kpi-value">77%</div><div class="kpi-label">Avg WFR</div><div class="kpi-prev">was <s>86.6%</s></div></div>
-        <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Avg DFR</div><div class="kpi-prev">was <s>92.6%</s></div></div>
-        <div class="kpi-card"><div class="kpi-value">$21.1M</div><div class="kpi-label">Total Freight $</div></div>
-        <div class="kpi-card"><div class="kpi-value highlight">$4.33M</div><div class="kpi-label">Total Opportunity</div><div class="kpi-prev">was <s>$2.43M</s></div></div>
-      </div>
-      <div class="dash-split">
-        <div class="dash-col">
-          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
-          <div class="cost-section">
-            <div class="cost-bucket oc dim">
-              <div class="cb-head">
-                <div class="cb-title">Order Creation</div>
-                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
-              <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
-              <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
-            </div>
-            <div class="cost-bucket pd step" data-goto="7">
-              <div class="cb-head">
-                <div class="cb-title">Pallet Design<span class="cb-arrow">&#9656;</span></div>
-                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
-              <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
-              <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
-            </div>
-            <div class="cost-bucket cut dim">
-              <div class="cb-head">
-                <div class="cb-title">Cut Opportunity</div>
-                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
-              <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
-              <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
-            </div>
-          </div>
-        </div>
-        <div class="dash-col">
-          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
-          <div class="dash-img-wrap">
-            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SLIDE 8 — TOOL 2: MATERIAL ANALYSIS ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge teal">Tool 3</span>
-      <div>
-        <div class="kicker">Pallet Design Opportunity · $622K</div>
-        <h2>Material Analysis</h2>
-      </div>
-    </div>
-    <div class="slide-body">
-      <div class="mat">
-        <!-- TOP: the opportunity we're solving -->
-        <div class="mat-top">
-          <div class="mt-stat">
-            <div class="n">$622K</div>
-            <div class="l">Pallet Design Opp</div>
-          </div>
-          <div class="mt-msg">
-            We hunted for <b>double / triple-stacking opportunity</b> across every Oral Care material — running <b>3 rounds of checks</b> to see where pallets could carry more on top.
-            <span class="scope">Scope · all ~250 OC materials</span>
-          </div>
-        </div>
-
-        <!-- MIDDLE: the 3 rounds of checks -->
-        <div class="mat-rounds">
-          <div class="round">
-            <div class="rnum">1</div>
-            <div class="rimg"><img src="assets/round1.png" alt="baseline stack check"></div>
-            <h4>Baseline stack capacity</h4>
-            <p>Check each pallet's <b>weight &amp; volume</b> vs. truck limits, then compare what it <i>could</i> carry on top against the <b>warehouse system</b> count.</p>
-            <div class="tag">As-is vs. system</div>
-          </div>
-          <div class="round">
-            <div class="rnum">2</div>
-            <div class="rimg"><img src="assets/round2.png" alt="push max weight +10%"></div>
-            <h4>Push max weight +10%</h4>
-            <p>Raise the <b>max weight a pallet holds on top to 110%</b> — does it let us <b>add an extra pallet</b>?</p>
-            <div class="tag">Weight sensitivity</div>
-          </div>
-          <div class="round">
-            <div class="rnum">3</div>
-            <div class="rimg"><img src="assets/round3.jpg" alt="drop one layer"></div>
-            <h4>Drop one layer</h4>
-            <p>Remove a layer, recompute <b>height &amp; weight</b> — does the lower profile let us <b>stack an extra pallet</b>?</p>
-            <div class="tag">Height sensitivity</div>
-          </div>
-        </div>
-
-        <!-- BOTTOM: outcome + next step -->
-        <div class="mat-bottom">
-          <div class="mat-box mat-outcome">
-            <div class="bl">Outcome — we challenged the system numbers</div>
-            <p>We <b>challenged the numbers on the system</b> by running the <b>3 approaches above</b> across every Oral Care material.</p>
-          </div>
-          <div class="mat-box mat-next">
-            <div class="bl">Next Step — increase packing strength with MPD</div>
-            <p>Now we take it further — <b>communicate the value of the savings to MPD</b> to work on <b>increasing packing strength</b> and raising the weight limitation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SLIDE 9 — HUB C: CUT OPPORTUNITY ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge teal">Tool 2</span>
-      <div>
-        <div class="kicker">Back to the gap · pick the next lever</div>
-        <h2>Fill Rate &amp; Cost Opportunity</h2>
-      </div>
-    </div>
-    <div class="slide-body" style="display:flex; flex-direction:column;">
-      <div class="kpi-row">
-        <div class="kpi-card"><div class="kpi-value">~37K</div><div class="kpi-label">OC Shipments</div></div>
-        <div class="kpi-card"><div class="kpi-value">55%</div><div class="kpi-label">Avg VFR</div><div class="kpi-prev">was <s>56.3%</s></div></div>
-        <div class="kpi-card"><div class="kpi-value">77%</div><div class="kpi-label">Avg WFR</div><div class="kpi-prev">was <s>86.6%</s></div></div>
-        <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Avg DFR</div><div class="kpi-prev">was <s>92.6%</s></div></div>
-        <div class="kpi-card"><div class="kpi-value">$21.1M</div><div class="kpi-label">Total Freight $</div></div>
-        <div class="kpi-card"><div class="kpi-value highlight">$4.33M</div><div class="kpi-label">Total Opportunity</div><div class="kpi-prev">was <s>$2.43M</s></div></div>
-      </div>
-      <div class="dash-split">
-        <div class="dash-col">
-          <div class="dash-col-title">Where Is the $4.33M Coming From?</div>
-          <div class="cost-section">
-            <div class="cost-bucket oc dim">
-              <div class="cb-head">
-                <div class="cb-title">Order Creation</div>
-                <div class="cb-amount">$2.1M<span class="pct">48%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill oc" style="width:48%;"></div></div>
-              <div class="cb-save">Save by <strong>ordering to fuller, more complete truckloads</strong></div>
-              <div class="cb-formula">Freight $ &times; <b>under-built fraction of the order</b></div>
-            </div>
-            <div class="cost-bucket pd dim">
-              <div class="cb-head">
-                <div class="cb-title">Pallet Design</div>
-                <div class="cb-amount">$0.7M<span class="pct">16%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill pd" style="width:16%;"></div></div>
-              <div class="cb-save">Save by <strong>stacking pallets better</strong> (up-layering to max height)</div>
-              <div class="cb-formula">Freight $ &times; <b>wasted floor positions &divide; truck floor positions</b></div>
-            </div>
-            <div class="cost-bucket cut step" data-goto="9">
-              <div class="cb-head">
-                <div class="cb-title">Cut Opportunity<span class="cb-arrow">&#9656;</span></div>
-                <div class="cb-amount">$0.2M<span class="pct">5%</span></div>
-              </div>
-              <div class="cb-track"><div class="cb-fill cut" style="width:5%;"></div></div>
-              <div class="cb-save">Save by <strong>reducing order cuts &amp; short-ships</strong></div>
-              <div class="cb-formula">Allocated freight $ per case &times; <b>cut cases</b></div>
-            </div>
-          </div>
-        </div>
-        <div class="dash-col">
-          <div class="dash-col-title">What Changed: Volume Reporting Fix</div>
-          <div class="dash-img-wrap">
-            <img src="assets/reporting-change.png" alt="Volume reporting methodology change: from BUOM volume × BUOM qty to shipped cases × case volume">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ SLIDE 10 — TOOL 3: SHIPMENT TRACKING ═══════════════ -->
-  <section class="slide">
-    <div class="slide-head">
-      <span class="badge teal">Tool 4</span>
-      <div>
-        <div class="kicker">OCNA Intersite Shipment Tracking &amp; Performance · Product 151</div>
-        <h2>Measuring Carrier &amp; Lane Performance</h2>
+        <div class="kicker">Backhaul Optimization · builds directly on OCNAMap</div>
+        <h2>The Loop &mdash; Turning Empty Return Miles into Backhaul</h2>
       </div>
     </div>
     <div class="slide-body">
       <div class="track">
-
-        <!-- bridge narrative -->
         <div class="track-bridge">
           <div class="ic">🔁</div>
-          <p>A <b>late intersite shipment</b> means product arrives late at the destination warehouse — so it isn't on the shelf when the customer order ships, which <b>shows up as a cut</b>. To protect customer availability we have to track <b>where shipments slip — per carrier, per lane</b>.</p>
+          <p><b>The Loop drives cost savings by turning the empty return leg into paid utilization.</b> Every intersite delivery drives home empty — <b>The Loop enables backhauling</b> by pairing each OCNAMap lane with a <b>raw-material shipment within a radius of the destination</b>, so the truck <b>returns loaded instead of empty</b> and we capture the freight cost saving on the return leg.</p>
         </div>
+        <div class="loop-grid">
+          <!-- box 1: tool screenshot -->
+          <div class="loop-shot">
+            <div class="ls-head"><span class="ts-pill">The tool</span><span class="ttl">The Loop — interactive backhaul finder</span></div>
+            <div class="ls-pic"><span class="ls-ph">📷 Tool screenshot goes here</span></div>
+          </div>
+          <!-- box 2: constraints / logic -->
+          <div class="loop-rules">
+            <div class="lr-head"><span class="ts-pill teal">The logic</span><span class="ttl">Matching constraints &amp; prioritization</span></div>
+            <div class="loop-step"><span class="sn">1</span><div><h4>Radius &lt; 100 miles</h4><p>The raw-material source must sit <b>within 100 miles</b> of the delivery destination — empty miles between the two sites stay small.</p></div></div>
+            <div class="loop-step"><span class="sn">2</span><div><h4>Opposite direction legs</h4><p>Leg 1 (delivery) and Leg 2 (backhaul) must run in <b>different directions</b> so the return truly closes the loop back toward home.</p></div></div>
+            <div class="loop-step"><span class="sn">3</span><div><h4>Shipment scope</h4><p><b>Oral Care intersite shipments</b> paired against <b>all RPM shipments</b> as candidate return loads.</p></div></div>
+            <div class="loop-step"><span class="sn">4</span><div><h4>Cost &amp; prioritization</h4><p><b>Avg cost per lane from TMS shipment cost.</b> Lanes are prioritized by <b>avg shipments/week on the full loop</b> and the <b>cost of each leg</b>.</p></div></div>
+          </div>
+        </div>
+        <div class="track-status">
+          <span class="ts-pill">Operationalization</span>
+          <p>We've <b>triggered the discussion with the Purchasing team</b> to study the <b>high-priority lanes</b> and move the top loops toward execution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- KPI row -->
+  <!-- ═══════════════ SLIDE 3 — SHIPMENT TRACKER · PERFORMANCE ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 2 · View A</span>
+      <div>
+        <div class="kicker">OCNA Intersite Shipment Tracking · Product 151 · Performance Review</div>
+        <h2>Carrier &amp; Lane Performance Scorecard</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="track">
+        <div class="track-bridge">
+          <div class="ic">🔁</div>
+          <p>A <b>late intersite shipment</b> arrives after the customer order ships — showing up as a <b>cut</b>. This view scores <b>where shipments slip, per carrier &amp; per lane</b>, so we can protect customer availability.</p>
+        </div>
         <div class="track-kpis">
           <div class="tk-card hon">
             <div class="v">85.8%</div>
@@ -1274,28 +896,14 @@
             <div class="wn">4,363 measurable loads · 16.4% re-tendered.</div>
           </div>
         </div>
-
-        <!-- 3-panel body -->
         <div class="track-grid">
-
-          <!-- views -->
           <div class="tpanel">
-            <h4>The 3 views</h4>
-            <div class="vrow">
-              <span class="vn">A</span>
-              <span class="vd"><b>Performance Review</b> — load-grain scorecard: KPIs, RAG carrier &amp; lane scorecards, trend explorer, dropped-loads table.</span>
-            </div>
-            <div class="vrow">
-              <span class="vn">B</span>
-              <span class="vd"><b>Order Analysis</b> — per-load forensic timeline: 1st commit → final commit → shipped → RDD → arrival → goods receipt.</span>
-            </div>
-            <div class="vrow">
-              <span class="vn">C</span>
-              <span class="vd"><b>Operational Review</b> — live worklist: committed-but-not-shipped &amp; arrived-but-not-GR'd orders needing action today.</span>
-            </div>
+            <h4>What it measures</h4>
+            <div class="vrow"><span class="vn">1</span><span class="vd"><b>SOT 1st</b> — shipped on the date first promised.</span></div>
+            <div class="vrow"><span class="vn">2</span><span class="vd"><b>SOT Final</b> — shipped vs. the latest promise.</span></div>
+            <div class="vrow"><span class="vn">3</span><span class="vd"><b>IOT</b> — inventory / arrival on time at destination.</span></div>
+            <div class="vrow"><span class="vn">4</span><span class="vd"><b>RAG scorecards</b> — by carrier &amp; lane, plus a dropped-loads table.</span></div>
           </div>
-
-          <!-- carrier scorecard -->
           <div class="tpanel">
             <h4>Carrier scores</h4>
             <table class="htab">
@@ -1310,8 +918,6 @@
               </tbody>
             </table>
           </div>
-
-          <!-- dropped shipments -->
           <div class="tpanel">
             <h4>Dropped shipments</h4>
             <table class="htab">
@@ -1325,22 +931,119 @@
               </tbody>
             </table>
           </div>
-
         </div>
-
-        <!-- project status -->
         <div class="track-status">
           <span class="ts-pill">Under validation</span>
-          <p>Goes <b>operational in ~2 weeks</b> — NATO will be auto-notified of <b>shipment delays</b> and <b>late warehouse arrivals</b>, with <b>monthly carrier-per-lane performance reporting</b> on Oral Care shipments.</p>
+          <p>Goes <b>operational in ~2 weeks</b> — NATO auto-notified of <b>shipment delays</b> &amp; <b>late warehouse arrivals</b>, with <b>monthly carrier-per-lane reporting</b>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════ SLIDE 11 — THANK YOU ═══════════════ -->
-  <section class="slide divider-slide">
-    <div>
-      <h1>Thank You</h1>
+  <!-- ═══════════════ SLIDE 4 — SHIPMENT TRACKER · ORDER ANALYSIS ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 2 · View B</span>
+      <div>
+        <div class="kicker">OCNA Intersite Shipment Tracking · Product 151 · Order Analysis</div>
+        <h2>Per-Load Forensic Timeline</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="track">
+        <div class="track-bridge">
+          <div class="ic">🔎</div>
+          <p>Drill into <b>any single load</b> to see exactly <b>where it slipped</b> — a step-by-step timeline from first commit to goods receipt, with the gap at each hop.</p>
+        </div>
+        <div class="oa-flow">
+          <div class="oa-stage"><div class="st">1st Commit</div><div class="sd">first promised ship date</div></div>
+          <div class="oa-arrow">&rarr;</div>
+          <div class="oa-stage"><div class="st">Final Commit</div><div class="sd">latest re-promised date</div></div>
+          <div class="oa-arrow">&rarr;</div>
+          <div class="oa-stage hl"><div class="st">Shipped</div><div class="sd">actual pick-up / tender</div></div>
+          <div class="oa-arrow">&rarr;</div>
+          <div class="oa-stage"><div class="st">RDD</div><div class="sd">requested delivery date</div></div>
+          <div class="oa-arrow">&rarr;</div>
+          <div class="oa-stage"><div class="st">Arrival</div><div class="sd">truck at destination DC</div></div>
+          <div class="oa-arrow">&rarr;</div>
+          <div class="oa-stage hl"><div class="st">Goods Receipt</div><div class="sd">booked into inventory</div></div>
+        </div>
+        <div class="track-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="tpanel">
+            <h4>What you can see per load</h4>
+            <div class="vrow"><span class="vn">●</span><span class="vd">The <b>exact hop</b> where the delay was introduced.</span></div>
+            <div class="vrow"><span class="vn">●</span><span class="vd">How many times the load was <b>re-committed / re-tendered</b>.</span></div>
+            <div class="vrow"><span class="vn">●</span><span class="vd">Carrier, lane, and <b>days late</b> vs. 1st &amp; final promise.</span></div>
+            <div class="vrow"><span class="vn">●</span><span class="vd">Whether the slip became a <b>warehouse-arrival / GR delay</b>.</span></div>
+          </div>
+          <div class="tpanel">
+            <h4>Example — load slipped 3 days</h4>
+            <table class="htab">
+              <thead><tr><th>Milestone</th><th class="rr">Date</th><th class="rr">Gap</th></tr></thead>
+              <tbody>
+                <tr><td>1st Commit</td><td class="r">02 Jun</td><td class="r">—</td></tr>
+                <tr><td>Final Commit</td><td class="r">04 Jun</td><td class="r warn">+2d</td></tr>
+                <tr><td>Shipped</td><td class="r">05 Jun</td><td class="r bad">+1d</td></tr>
+                <tr><td>Arrival</td><td class="r">08 Jun</td><td class="r">on time</td></tr>
+                <tr><td>Goods Receipt</td><td class="r">09 Jun</td><td class="r warn">+1d</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="track-status">
+          <span class="ts-pill">Root-cause</span>
+          <p>Turns a vague “late load” into a <b>precise, hop-level story</b> — so the fix goes to the right carrier, lane, or warehouse step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SLIDE 5 — SHIPMENT TRACKER · OPERATIONAL ═══════════════ -->
+  <section class="slide">
+    <div class="slide-head">
+      <span class="badge teal">Tool 2 · View C</span>
+      <div>
+        <div class="kicker">OCNA Intersite Shipment Tracking · Product 151 · Operational Review</div>
+        <h2>Live Action Worklist</h2>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="track">
+        <div class="track-bridge">
+          <div class="ic">⏱️</div>
+          <p>A <b>daily live worklist</b> of orders that need action <b>today</b> — committed but not yet shipped, and arrived but not yet goods-received — so NATO can chase them <b>before they become cuts</b>.</p>
+        </div>
+        <div class="track-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="tpanel">
+            <h4>🚚 Committed · not shipped</h4>
+            <table class="htab">
+              <thead><tr><th>Load</th><th>Lane</th><th class="rr">Days late</th></tr></thead>
+              <tbody>
+                <tr><td>#48213</td><td>5395→B275</td><td class="r bad">3</td></tr>
+                <tr><td>#48155</td><td>6526→5395</td><td class="r warn">2</td></tr>
+                <tr><td>#48090</td><td>5395→D941</td><td class="r warn">1</td></tr>
+                <tr><td>#48061</td><td>1707→B275</td><td class="r">today</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tpanel">
+            <h4>📥 Arrived · not goods-received</h4>
+            <table class="htab">
+              <thead><tr><th>Load</th><th>DC</th><th class="rr">Hrs waiting</th></tr></thead>
+              <tbody>
+                <tr><td>#47788</td><td>B278</td><td class="r bad">54</td></tr>
+                <tr><td>#47802</td><td>D484</td><td class="r warn">31</td></tr>
+                <tr><td>#47845</td><td>7035</td><td class="r warn">22</td></tr>
+                <tr><td>#47861</td><td>5395</td><td class="r">8</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="track-status">
+          <span class="ts-pill">Goes operational ~2 weeks</span>
+          <p>NATO auto-notified of <b>shipment delays</b> &amp; <b>late warehouse arrivals</b>, with <b>monthly carrier-per-lane performance reporting</b> on Oral Care shipments.</p>
+        </div>
+      </div>
     </div>
   </section>
 
